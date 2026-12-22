@@ -1,8 +1,10 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
 import '../state/site_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/animated_bg.dart';
 import '../widgets/modals.dart';
 import '../widgets/ui_components.dart';
 
@@ -106,37 +108,45 @@ class _BlogPageState extends State<BlogPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Hero
-        Container(
-          padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.ivoryLight, AppColors.ivory],
-            ),
-          ),
-          child: PageContainer(
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(flex: 11, child: _heroCopy(page, extra, isMobile)),
-                      const SizedBox(width: 44),
-                      Expanded(
-                        flex: 9,
-                        child: _heroVisual(page, floatingCard),
-                      ),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _heroCopy(page, extra, isMobile),
-                      const SizedBox(height: 36),
-                      _heroVisual(page, floatingCard),
-                    ],
-                  ),
+        // 1. Hero with ambient 3D light orbs
+        ClipRect(
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBg(dark: false)),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
+                child: PageContainer(
+                  child: isDesktop
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              flex: 11,
+                              child: _heroCopy(page, extra, isMobile)
+                                  .animate()
+                                  .fadeIn(duration: 600.ms)
+                                  .slideY(begin: 0.14, end: 0),
+                            ),
+                            const SizedBox(width: 44),
+                            Expanded(
+                              flex: 9,
+                              child: _heroVisual(page, floatingCard)
+                                  .animate(delay: 180.ms)
+                                  .fadeIn(duration: 650.ms),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _heroCopy(page, extra, isMobile),
+                            const SizedBox(height: 36),
+                            _heroVisual(page, floatingCard),
+                          ],
+                        ),
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -276,17 +286,15 @@ class _BlogPageState extends State<BlogPage> {
                     final newsletterWidget = _newsletterCard(newsletter);
 
                     if (wide) {
-                      return IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (featuredPosts.isNotEmpty) ...[
-                              Expanded(flex: 2, child: featuredWidget),
-                              const SizedBox(width: 24),
-                            ],
-                            Expanded(flex: 1, child: newsletterWidget),
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (featuredPosts.isNotEmpty) ...[
+                            Expanded(flex: 2, child: featuredWidget),
+                            const SizedBox(width: 24),
                           ],
-                        ),
+                          Expanded(flex: 1, child: newsletterWidget),
+                        ],
                       );
                     }
                     return Column(

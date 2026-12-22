@@ -1,7 +1,9 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/animated_bg.dart';
 import '../widgets/modals.dart';
 import '../widgets/ui_components.dart';
 
@@ -72,34 +74,45 @@ class _PortfolioPageState extends State<PortfolioPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Hero
-        Container(
-          padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.ivoryLight, AppColors.ivory],
-            ),
-          ),
-          child: PageContainer(
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(flex: 12, child: _heroCopy(page, isMobile)),
-                      const SizedBox(width: 44),
-                      Expanded(flex: 8, child: _heroQuote(extra)),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _heroCopy(page, isMobile),
-                      const SizedBox(height: 28),
-                      _heroQuote(extra),
-                    ],
-                  ),
+        // 1. Hero with ambient 3D light orbs
+        ClipRect(
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBg(dark: false)),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
+                child: PageContainer(
+                  child: isDesktop
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              flex: 12,
+                              child: _heroCopy(page, isMobile)
+                                  .animate()
+                                  .fadeIn(duration: 600.ms)
+                                  .slideY(begin: 0.14, end: 0),
+                            ),
+                            const SizedBox(width: 44),
+                            Expanded(
+                              flex: 8,
+                              child: _heroQuote(extra)
+                                  .animate(delay: 180.ms)
+                                  .fadeIn(duration: 600.ms),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _heroCopy(page, isMobile),
+                            const SizedBox(height: 28),
+                            _heroQuote(extra),
+                          ],
+                        ),
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -173,6 +186,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                           ),
                         ),
                         Container(
+                          width: 230,
                           padding: const EdgeInsets.symmetric(horizontal: 14),
                           decoration: BoxDecoration(
                             color: AppColors.white,
@@ -182,6 +196,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton<String>(
                               value: _sortBy,
+                              isExpanded: true,
                               style: AppTypography.body(
                                 size: 13.5,
                                 color: AppColors.navy,
@@ -189,11 +204,17 @@ class _PortfolioPageState extends State<PortfolioPage> {
                               items: const [
                                 DropdownMenuItem(
                                   value: 'latest',
-                                  child: Text('Sort by: Latest'),
+                                  child: Text(
+                                    'Sort by: Latest',
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                                 DropdownMenuItem(
                                   value: 'impact',
-                                  child: Text('Sort by: Highest Impact'),
+                                  child: Text(
+                                    'Sort by: Highest Impact',
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                               ],
                               onChanged: (val) {
@@ -414,46 +435,53 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            project.kpiPrimaryValue,
-                            style: AppTypography.display(
-                              size: 22,
-                              weight: FontWeight.w700,
-                              height: 1.05,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              project.kpiPrimaryValue,
+                              style: AppTypography.display(
+                                size: 22,
+                                weight: FontWeight.w700,
+                                height: 1.05,
+                              ),
                             ),
-                          ),
-                          Text(
-                            project.kpiPrimaryLabel,
-                            style: AppTypography.body(
-                              size: 11.5,
-                              color: AppColors.textMuted,
+                            Text(
+                              project.kpiPrimaryLabel,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypography.body(
+                                size: 11.5,
+                                color: AppColors.textMuted,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            project.kpiSecondaryValue,
-                            style: AppTypography.body(
-                              size: 15,
-                              weight: FontWeight.w700,
-                              color: AppColors.navy,
-                              height: 1.15,
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              project.kpiSecondaryValue,
+                              style: AppTypography.body(
+                                size: 15,
+                                weight: FontWeight.w700,
+                                color: AppColors.navy,
+                                height: 1.15,
+                              ),
                             ),
-                          ),
-                          Text(
-                            project.kpiSecondaryLabel,
-                            style: AppTypography.body(
-                              size: 11.5,
-                              color: AppColors.textMuted,
+                            Text(
+                              project.kpiSecondaryLabel,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypography.body(
+                                size: 11.5,
+                                color: AppColors.textMuted,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -464,20 +492,19 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   decoration: const BoxDecoration(
                     border: Border(top: BorderSide(color: AppColors.ivoryBorder)),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Expanded(
-                        child: Text(
-                          project.techStack,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.body(
-                            size: 12,
-                            color: AppColors.textMuted,
-                          ),
+                      Text(
+                        project.techStack,
+                        style: AppTypography.body(
+                          size: 12,
+                          color: AppColors.textMuted,
                         ),
                       ),
-                      const SizedBox(width: 8),
                       GoldLinkButton(
                         label: 'View Case Study →',
                         fontSize: 13,

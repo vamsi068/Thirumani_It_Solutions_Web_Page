@@ -55,11 +55,7 @@ class _SiteShellState extends State<SiteShell> {
     setState(() => _mobileMenuOpen = false);
     widget.controller.navigate(route);
     if (widget.scrollController.hasClients) {
-      widget.scrollController.animateTo(
-        0,
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOut,
-      );
+      widget.scrollController.jumpTo(0);
     }
   }
 
@@ -96,21 +92,16 @@ class _SiteShellState extends State<SiteShell> {
               currentRoute: widget.controller.currentRoute,
               onNavigate: _navigateTo,
             ),
-          // Main Scrollable Page Body + Shared Site Footer
+          // Main Scrollable Page Body + Shared Site Footer (instant zero-jank route switch)
           Expanded(
             child: SingleChildScrollView(
               controller: widget.scrollController,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 240),
-                    switchInCurve: Curves.easeOutCubic,
-                    switchOutCurve: Curves.easeIn,
-                    child: KeyedSubtree(
-                      key: ValueKey(widget.controller.currentRoute),
-                      child: widget.body,
-                    ),
+                  KeyedSubtree(
+                    key: ValueKey(widget.controller.currentRoute),
+                    child: widget.body,
                   ),
                   // Shared Site Footer (identical on all pages)
                   _SharedFooter(
@@ -182,22 +173,28 @@ class _SharedHeader extends StatelessWidget {
               onTap: () => onNavigate('/'),
             ),
             if (isDesktop)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: settings.navLinks
-                    .map(
-                      (link) => _NavLinkButton(
-                        label: link.label,
-                        active: currentRoute == link.route,
-                        onTap: () => onNavigate(link.route),
-                      ),
-                    )
-                    .toList(),
+              Flexible(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: settings.navLinks
+                        .map(
+                          (link) => _NavLinkButton(
+                            label: link.label,
+                            active: currentRoute == link.route,
+                            onTap: () => onNavigate(link.route),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
               ),
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (isDesktop && settings.phoneDisplay.isNotEmpty) ...[
+                if (MediaQuery.sizeOf(context).width >= 1260 &&
+                    settings.phoneDisplay.isNotEmpty) ...[
                   MouseRegion(
                     cursor: SystemMouseCursors.click,
                     child: GestureDetector(
@@ -291,6 +288,7 @@ class _NavLinkButtonState extends State<_NavLinkButton> {
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -633,6 +631,7 @@ class _FooterTextLinkState extends State<_FooterTextLink> {
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
         child: Text(
           widget.label,

@@ -1,7 +1,10 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/animated_bg.dart';
+import '../widgets/tilt_card.dart';
 import '../widgets/ui_components.dart';
 
 class AboutPage extends StatelessWidget {
@@ -35,40 +38,45 @@ class AboutPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. About Hero
-        Container(
-          padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.ivoryLight, AppColors.ivory],
-            ),
-          ),
-          child: PageContainer(
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        flex: 11,
-                        child: _heroCopy(page, isMobile),
-                      ),
-                      const SizedBox(width: 44),
-                      Expanded(
-                        flex: 9,
-                        child: _heroArchVisual(page, extra),
-                      ),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _heroCopy(page, isMobile),
-                      const SizedBox(height: 36),
-                      _heroArchVisual(page, extra),
-                    ],
-                  ),
+        // 1. About Hero with ambient 3D orbs
+        ClipRect(
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBg(dark: false)),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
+                child: PageContainer(
+                  child: isDesktop
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              flex: 11,
+                              child: _heroCopy(page, isMobile)
+                                  .animate()
+                                  .fadeIn(duration: 600.ms)
+                                  .slideY(begin: 0.14, end: 0),
+                            ),
+                            const SizedBox(width: 44),
+                            Expanded(
+                              flex: 9,
+                              child: _heroArchVisual(page, extra)
+                                  .animate(delay: 180.ms)
+                                  .fadeIn(duration: 650.ms),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _heroCopy(page, isMobile),
+                            const SizedBox(height: 36),
+                            _heroArchVisual(page, extra),
+                          ],
+                        ),
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -103,66 +111,76 @@ class AboutPage extends StatelessWidget {
           ),
         ),
 
-        // 4. Mission, Vision, Promise
-        Container(
-          padding: const EdgeInsets.symmetric(vertical: 48),
-          decoration: const BoxDecoration(gradient: AppColors.gradNavy),
-          child: PageContainer(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final cols = constraints.maxWidth >= 820 ? 3 : 1;
-                final w = (constraints.maxWidth - (cols - 1) * 24) / cols;
-                return Wrap(
-                  spacing: 24,
-                  runSpacing: 24,
-                  children: bundle.aboutMissions.map((item) {
-                    return SizedBox(
-                      width: w,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 26,
-                          vertical: 34,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.white.withValues(alpha: 0.04),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: AppColors.gold.withValues(alpha: 0.35),
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            Icon(
-                              mapBackendIcon(item.iconKey),
-                              size: 34,
-                              color: AppColors.goldLight,
-                            ),
-                            const SizedBox(height: 14),
-                            Text(
-                              item.title,
-                              textAlign: TextAlign.center,
-                              style: AppTypography.display(
-                                size: 22,
-                                color: AppColors.white,
+        // 4. Mission, Vision, Promise with 3D Animated Orbs & TiltCards
+        ClipRect(
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBg(dark: true)),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 48),
+                child: PageContainer(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final cols = constraints.maxWidth >= 820 ? 3 : 1;
+                      final w = (constraints.maxWidth - (cols - 1) * 24) / cols;
+                      return Wrap(
+                        spacing: 24,
+                        runSpacing: 24,
+                        children: bundle.aboutMissions.map((item) {
+                          return SizedBox(
+                            width: w,
+                            child: TiltCard(
+                              borderRadius: 14,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 26,
+                                  vertical: 34,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.white.withValues(alpha: 0.06),
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color:
+                                        AppColors.gold.withValues(alpha: 0.35),
+                                  ),
+                                ),
+                                child: Column(
+                                  children: [
+                                    Icon(
+                                      mapBackendIcon(item.iconKey),
+                                      size: 34,
+                                      color: AppColors.goldLight,
+                                    ),
+                                    const SizedBox(height: 14),
+                                    Text(
+                                      item.title,
+                                      textAlign: TextAlign.center,
+                                      style: AppTypography.display(
+                                        size: 22,
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Text(
+                                      item.description,
+                                      textAlign: TextAlign.center,
+                                      style: AppTypography.body(
+                                        size: 14,
+                                        color: AppColors.textOnDarkMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                            const SizedBox(height: 10),
-                            Text(
-                              item.description,
-                              textAlign: TextAlign.center,
-                              style: AppTypography.body(
-                                size: 14,
-                                color: AppColors.textOnDarkMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                );
-              },
-            ),
+                          );
+                        }).toList(),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -523,25 +541,28 @@ class AboutPage extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(190),
-                  topRight: Radius.circular(190),
-                  bottomLeft: Radius.circular(20),
-                  bottomRight: Radius.circular(20),
+            child: TiltCard(
+              borderRadius: 20,
+              maxTilt: 0.22,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(190),
+                    topRight: Radius.circular(190),
+                    bottomLeft: Radius.circular(20),
+                    bottomRight: Radius.circular(20),
+                  ),
+                  border: Border.all(color: AppColors.white, width: 5),
                 ),
-                border: Border.all(color: AppColors.white, width: 5),
-                boxShadow: AppColors.shadowLg,
-              ),
-              child: ClipRRect(
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(185),
-                  topRight: Radius.circular(185),
-                  bottomLeft: Radius.circular(16),
-                  bottomRight: Radius.circular(16),
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(185),
+                    topRight: Radius.circular(185),
+                    bottomLeft: Radius.circular(16),
+                    bottomRight: Radius.circular(16),
+                  ),
+                  child: AppNetworkImage(url: page.heroImageUrl),
                 ),
-                child: AppNetworkImage(url: page.heroImageUrl),
               ),
             ),
           ),

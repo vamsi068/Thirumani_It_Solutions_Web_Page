@@ -354,13 +354,15 @@ class BrandGuidePage extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          Text(
-            '— $title',
-            style: AppTypography.display(
-              size: 15,
-              weight: FontWeight.w600,
-              color: AppColors.navy,
-              letterSpacing: 2.0,
+          Expanded(
+            child: Text(
+              '— $title',
+              style: AppTypography.display(
+                size: 15,
+                weight: FontWeight.w600,
+                color: AppColors.navy,
+                letterSpacing: 2.0,
+              ),
             ),
           ),
         ],
@@ -980,13 +982,19 @@ class BrandGuidePage extends StatelessWidget {
                           weight: FontWeight.w700,
                         ),
                       ),
-                      Text(
-                        'Home  Services  About  Contact',
-                        style: AppTypography.body(
-                          size: 10,
-                          color: AppColors.textMuted,
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          'Home  Services  About  Contact',
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.body(
+                            size: 10,
+                            color: AppColors.textMuted,
+                          ),
                         ),
                       ),
+                      const SizedBox(width: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
@@ -1035,7 +1043,9 @@ class BrandGuidePage extends StatelessWidget {
                         style: AppTypography.body(size: 10.5),
                       ),
                       const SizedBox(height: 10),
-                      Row(
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
                         children: [
                           Container(
                             padding: const EdgeInsets.symmetric(
@@ -1054,7 +1064,6 @@ class BrandGuidePage extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 9,

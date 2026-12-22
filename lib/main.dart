@@ -56,11 +56,7 @@ class _ThirumaniAppState extends State<ThirumaniApp> {
   void _navigate(String route) {
     _controller.navigate(route);
     if (_scrollController.hasClients) {
-      _scrollController.animateTo(
-        0,
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOut,
-      );
+      _scrollController.jumpTo(0);
     }
   }
 

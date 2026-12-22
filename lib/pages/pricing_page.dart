@@ -1,7 +1,9 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/animated_bg.dart';
 import '../widgets/ui_components.dart';
 
 class PricingPage extends StatefulWidget {
@@ -45,82 +47,84 @@ class _PricingPageState extends State<PricingPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Pricing Hero
-        Container(
-          padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.ivoryLight, AppColors.ivory],
-            ),
-          ),
-          child: PageContainer(
-            child: Column(
-              children: [
-                EyebrowPill(text: page.heroEyebrow),
-                const SizedBox(height: 16),
-                RichHeadline(
-                  parts: page.heroTitleParts,
-                  fontSize: isMobile ? 34 : 48,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 14),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 620),
-                  child: Text(
-                    page.heroLead,
-                    textAlign: TextAlign.center,
-                    style: AppTypography.body(size: 16),
+        // 1. Pricing Hero with ambient 3D light orbs
+        ClipRect(
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBg(dark: false)),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
+                child: PageContainer(
+                  child: Column(
+                    children: [
+                      EyebrowPill(text: page.heroEyebrow)
+                          .animate()
+                          .fadeIn(duration: 450.ms),
+                      const SizedBox(height: 16),
+                      RichHeadline(
+                        parts: page.heroTitleParts,
+                        fontSize: isMobile ? 34 : 48,
+                        textAlign: TextAlign.center,
+                      ).animate(delay: 120.ms).fadeIn(duration: 600.ms).slideY(begin: 0.16, end: 0),
+                      const SizedBox(height: 14),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 620),
+                        child: Text(
+                          page.heroLead,
+                          textAlign: TextAlign.center,
+                          style: AppTypography.body(size: 16),
+                        ),
+                      ).animate(delay: 240.ms).fadeIn(duration: 550.ms),
+                      const SizedBox(height: 28),
+                      Wrap(
+                        spacing: 16,
+                        runSpacing: 12,
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: AppColors.white,
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(color: AppColors.ivoryBorder),
+                              boxShadow: AppColors.shadowSm,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _segmentButton('Website', 'website'),
+                                _segmentButton('Mobile App', 'app'),
+                              ],
+                            ),
+                          ),
+                          if (promoText.isNotEmpty)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                                vertical: 11,
+                              ),
+                              decoration: BoxDecoration(
+                                gradient: AppColors.gradPromo,
+                                borderRadius: BorderRadius.circular(999),
+                                border: Border.all(color: AppColors.goldBorder),
+                              ),
+                              child: Text(
+                                promoText,
+                                style: AppTypography.body(
+                                  size: 13.5,
+                                  weight: FontWeight.w600,
+                                  color: AppColors.navy,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ).animate(delay: 340.ms).fadeIn(duration: 500.ms),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 28),
-                Wrap(
-                  spacing: 16,
-                  runSpacing: 12,
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: AppColors.white,
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: AppColors.ivoryBorder),
-                        boxShadow: AppColors.shadowSm,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _segmentButton('Website', 'website'),
-                          _segmentButton('Mobile App', 'app'),
-                        ],
-                      ),
-                    ),
-                    if (promoText.isNotEmpty)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 18,
-                          vertical: 11,
-                        ),
-                        decoration: BoxDecoration(
-                          gradient: AppColors.gradPromo,
-                          borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: AppColors.goldBorder),
-                        ),
-                        child: Text(
-                          promoText,
-                          style: AppTypography.body(
-                            size: 13.5,
-                            weight: FontWeight.w600,
-                            color: AppColors.navy,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
 

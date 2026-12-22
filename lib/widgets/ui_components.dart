@@ -1,8 +1,11 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/site_models.dart';
 import '../theme/app_theme.dart';
+import 'animated_bg.dart';
+import 'tilt_card.dart';
 
 Future<void> launchExternalUri(String rawUrl) async {
   final trimmed = rawUrl.trim();
@@ -428,6 +431,7 @@ class HoverCard extends StatefulWidget {
   final bool goldTopBar;
   final bool highlightBorder;
   final List<BoxShadow>? shadows;
+  final bool enable3dTilt;
 
   const HoverCard({
     super.key,
@@ -440,6 +444,7 @@ class HoverCard extends StatefulWidget {
     this.goldTopBar = false,
     this.highlightBorder = false,
     this.shadows,
+    this.enable3dTilt = true,
   });
 
   @override
@@ -451,49 +456,64 @@ class _HoverCardState extends State<HoverCard> {
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 240),
-        transform: Matrix4.translationValues(0, _hovered ? -5 : 0, 0),
-        decoration: BoxDecoration(
-          color: widget.gradient == null ? widget.backgroundColor : null,
-          gradient: widget.gradient,
-          borderRadius: BorderRadius.circular(widget.borderRadius),
-          border: Border.all(
-            color: widget.highlightBorder
-                ? AppColors.gold
-                : (_hovered ? AppColors.goldBorder : widget.borderColor),
-            width: widget.highlightBorder ? 2 : 1,
-          ),
-          boxShadow: widget.shadows ??
-              (_hovered ? AppColors.shadowMd : AppColors.shadowSm),
+    final cardSurface = AnimatedContainer(
+      duration: const Duration(milliseconds: 240),
+      transform: widget.enable3dTilt
+          ? null
+          : Matrix4.translationValues(0, _hovered ? -5 : 0, 0),
+      decoration: BoxDecoration(
+        color: widget.gradient == null ? widget.backgroundColor : null,
+        gradient: widget.gradient,
+        borderRadius: BorderRadius.circular(widget.borderRadius),
+        border: Border.all(
+          color: widget.highlightBorder
+              ? AppColors.gold
+              : (_hovered ? AppColors.goldBorder : widget.borderColor),
+          width: widget.highlightBorder ? 2 : 1,
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(widget.borderRadius),
-          child: Stack(
-            children: [
-              Padding(padding: widget.padding, child: widget.child),
-              if (widget.goldTopBar)
-                Positioned(
-                  top: 0,
-                  left: 16,
-                  right: 16,
-                  child: Container(
-                    height: 3,
-                    decoration: const BoxDecoration(
-                      gradient: AppColors.gradGold,
-                      borderRadius: BorderRadius.vertical(
-                        bottom: Radius.circular(4),
-                      ),
+        boxShadow: widget.enable3dTilt
+            ? null
+            : (widget.shadows ??
+                (_hovered ? AppColors.shadowMd : AppColors.shadowSm)),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(widget.borderRadius),
+        child: Stack(
+          children: [
+            Padding(padding: widget.padding, child: widget.child),
+            if (widget.goldTopBar)
+              Positioned(
+                top: 0,
+                left: 16,
+                right: 16,
+                child: Container(
+                  height: 3,
+                  decoration: const BoxDecoration(
+                    gradient: AppColors.gradGold,
+                    borderRadius: BorderRadius.vertical(
+                      bottom: Radius.circular(4),
                     ),
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
+    );
+
+    final wrapped = widget.enable3dTilt
+        ? TiltCard(
+            borderRadius: widget.borderRadius,
+            maxTilt: 0.22,
+            hoverScale: 1.03,
+            child: cardSurface,
+          )
+        : cardSurface;
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: wrapped,
     );
   }
 }
@@ -801,109 +821,121 @@ class CtaBannerSection extends StatelessWidget {
       padding: const EdgeInsets.only(top: 12, bottom: 52),
       child: PageContainer(
         child: Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: isMobile ? 24 : 42,
-            vertical: isMobile ? 30 : 38,
-          ),
           decoration: BoxDecoration(
-            gradient: AppColors.gradNavy,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: AppColors.gold.withValues(alpha: 0.35),
+              color: AppColors.gold.withValues(alpha: 0.38),
             ),
             boxShadow: AppColors.shadowLg,
           ),
-          child: Wrap(
-            spacing: 28,
-            runSpacing: 22,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 640),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (data.eyebrow.isNotEmpty) ...[
-                      EyebrowLabel(text: data.eyebrow, onDark: true),
-                      const SizedBox(height: 10),
-                    ],
-                    RichHeadline(
-                      parts: data.titleParts,
-                      fontSize: isMobile ? 26 : 34,
-                      onDark: true,
-                    ),
-                    if (data.subtitle.isNotEmpty) ...[
-                      const SizedBox(height: 10),
-                      Text(
-                        data.subtitle,
-                        style: AppTypography.body(
-                          size: 15,
-                          color: AppColors.textOnDarkMuted,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Stack(
+              children: [
+                const Positioned.fill(child: AnimatedBg(dark: true)),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isMobile ? 24 : 42,
+                    vertical: isMobile ? 30 : 38,
+                  ),
+                  child: Wrap(
+                    spacing: 28,
+                    runSpacing: 22,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 640),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (data.eyebrow.isNotEmpty) ...[
+                              EyebrowLabel(text: data.eyebrow, onDark: true),
+                              const SizedBox(height: 10),
+                            ],
+                            RichHeadline(
+                              parts: data.titleParts,
+                              fontSize: isMobile ? 26 : 34,
+                              onDark: true,
+                            ),
+                            if (data.subtitle.isNotEmpty) ...[
+                              const SizedBox(height: 10),
+                              Text(
+                                data.subtitle,
+                                style: AppTypography.body(
+                                  size: 15,
+                                  color: AppColors.textOnDarkMuted,
+                                ),
+                              ),
+                            ],
+                            if (data.highlights.isNotEmpty) ...[
+                              const SizedBox(height: 20),
+                              Wrap(
+                                spacing: 12,
+                                runSpacing: 12,
+                                children: [
+                                  if (data.primaryCta != null)
+                                    LuxuryButton(
+                                      label: data.primaryCta!.label,
+                                      variant: LuxuryButtonVariant.gold,
+                                      onPressed: () =>
+                                          onAction(data.primaryCta!),
+                                    ),
+                                  if (data.secondaryCta != null)
+                                    LuxuryButton(
+                                      label: data.secondaryCta!.label,
+                                      variant: LuxuryButtonVariant.outlineLight,
+                                      onPressed: () =>
+                                          onAction(data.secondaryCta!),
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                    ],
-                    if (data.highlights.isNotEmpty) ...[
-                      const SizedBox(height: 20),
-                      Wrap(
-                        spacing: 12,
-                        runSpacing: 12,
-                        children: [
-                          if (data.primaryCta != null)
-                            LuxuryButton(
-                              label: data.primaryCta!.label,
-                              variant: LuxuryButtonVariant.gold,
-                              onPressed: () => onAction(data.primaryCta!),
-                            ),
-                          if (data.secondaryCta != null)
-                            LuxuryButton(
-                              label: data.secondaryCta!.label,
-                              variant: LuxuryButtonVariant.outlineLight,
-                              onPressed: () => onAction(data.secondaryCta!),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              if (data.highlights.isNotEmpty)
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 260),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: data.highlights
-                        .map(
-                          (item) => Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: CheckListItem(text: item, onDark: true),
+                      if (data.highlights.isNotEmpty)
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 260),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: data.highlights
+                                .map(
+                                  (item) => Padding(
+                                    padding: const EdgeInsets.only(bottom: 10),
+                                    child:
+                                        CheckListItem(text: item, onDark: true),
+                                  ),
+                                )
+                                .toList(),
                           ),
                         )
-                        .toList(),
+                      else
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
+                          children: [
+                            if (data.primaryCta != null)
+                              LuxuryButton(
+                                label: data.primaryCta!.label,
+                                variant: LuxuryButtonVariant.gold,
+                                onPressed: () => onAction(data.primaryCta!),
+                              ),
+                            if (data.secondaryCta != null)
+                              LuxuryButton(
+                                label: data.secondaryCta!.label,
+                                variant: LuxuryButtonVariant.outlineLight,
+                                onPressed: () => onAction(data.secondaryCta!),
+                              ),
+                          ],
+                        ),
+                    ],
                   ),
-                )
-              else
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: [
-                    if (data.primaryCta != null)
-                      LuxuryButton(
-                        label: data.primaryCta!.label,
-                        variant: LuxuryButtonVariant.gold,
-                        onPressed: () => onAction(data.primaryCta!),
-                      ),
-                    if (data.secondaryCta != null)
-                      LuxuryButton(
-                        label: data.secondaryCta!.label,
-                        variant: LuxuryButtonVariant.outlineLight,
-                        onPressed: () => onAction(data.secondaryCta!),
-                      ),
-                  ],
                 ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ).animate().fadeIn(duration: 600.ms).slideY(begin: 0.12, end: 0),
       ),
     );
   }

@@ -1,8 +1,10 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
 import '../state/site_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/animated_bg.dart';
 import '../widgets/google_map_embed.dart';
 import '../widgets/ui_components.dart';
 
@@ -109,40 +111,49 @@ class _ContactPageState extends State<ContactPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Contact Hero
-        Container(
-          padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.ivoryLight, AppColors.ivory],
-            ),
-          ),
-          child: PageContainer(
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        flex: 11,
-                        child: _heroCopy(page, heroBadges, isMobile),
-                      ),
-                      const SizedBox(width: 44),
-                      Expanded(
-                        flex: 9,
-                        child: _heroVisual(page, extra, ratingCard),
-                      ),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _heroCopy(page, heroBadges, isMobile),
-                      const SizedBox(height: 36),
-                      _heroVisual(page, extra, ratingCard),
-                    ],
-                  ),
+        // 1. Contact Hero with ambient 3D light orbs
+        ClipRect(
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBg(dark: false)),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
+                child: PageContainer(
+                  child: isDesktop
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              flex: 11,
+                              child: _heroCopy(page, heroBadges, isMobile)
+                                  .animate()
+                                  .fadeIn(duration: 600.ms)
+                                  .slideY(begin: 0.14, end: 0),
+                            ),
+                            const SizedBox(width: 44),
+                            Expanded(
+                              flex: 9,
+                              child: _heroVisual(page, extra, ratingCard)
+                                  .animate(delay: 180.ms)
+                                  .fadeIn(duration: 650.ms)
+                                  .scale(
+                                    begin: const Offset(0.95, 0.95),
+                                    end: const Offset(1, 1),
+                                  ),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _heroCopy(page, heroBadges, isMobile),
+                            const SizedBox(height: 36),
+                            _heroVisual(page, extra, ratingCard),
+                          ],
+                        ),
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -384,6 +395,7 @@ class _ContactPageState extends State<ContactPage> {
     final projectTypes = settings.contactProjectTypes;
 
     return HoverCard(
+      enable3dTilt: false,
       padding: EdgeInsets.all(isMobile ? 22 : 34),
       child: Form(
         key: _formKey,

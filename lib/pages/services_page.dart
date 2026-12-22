@@ -1,7 +1,10 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/animated_bg.dart';
+import '../widgets/tilt_card.dart';
 import '../widgets/ui_components.dart';
 
 class ServicesPage extends StatelessWidget {
@@ -41,37 +44,48 @@ class ServicesPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Hero
-        Container(
-          padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.ivoryLight, AppColors.ivory],
-            ),
-          ),
-          child: PageContainer(
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(flex: 11, child: _heroCopy(page, isMobile)),
-                      const SizedBox(width: 44),
-                      Expanded(
-                        flex: 9,
-                        child: _heroVisual(page, topCard, bottomCard, isMobile),
-                      ),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _heroCopy(page, isMobile),
-                      const SizedBox(height: 36),
-                      _heroVisual(page, topCard, bottomCard, isMobile),
-                    ],
-                  ),
+        // 1. Hero with ambient 3D light orbs
+        ClipRect(
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBg(dark: false)),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
+                child: PageContainer(
+                  child: isDesktop
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              flex: 11,
+                              child: _heroCopy(page, isMobile)
+                                  .animate()
+                                  .fadeIn(duration: 600.ms)
+                                  .slideY(begin: 0.14, end: 0),
+                            ),
+                            const SizedBox(width: 44),
+                            Expanded(
+                              flex: 9,
+                              child: _heroVisual(
+                                page,
+                                topCard,
+                                bottomCard,
+                                isMobile,
+                              ).animate(delay: 180.ms).fadeIn(duration: 650.ms),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _heroCopy(page, isMobile),
+                            const SizedBox(height: 36),
+                            _heroVisual(page, topCard, bottomCard, isMobile),
+                          ],
+                        ),
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -160,15 +174,13 @@ class ServicesPage extends StatelessWidget {
                     );
 
                     if (sideBySide) {
-                      return IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(child: whyCard),
-                            const SizedBox(width: 24),
-                            Expanded(child: processCard),
-                          ],
-                        ),
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: whyCard),
+                          const SizedBox(width: 24),
+                          Expanded(child: processCard),
+                        ],
                       );
                     }
                     return Column(
@@ -259,15 +271,18 @@ class ServicesPage extends StatelessWidget {
             right: isMobile ? 0 : 24,
             top: 22,
             bottom: 22,
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.white, width: 4),
-                boxShadow: AppColors.shadowLg,
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: AppNetworkImage(url: page.heroImageUrl),
+            child: TiltCard(
+              borderRadius: 20,
+              maxTilt: 0.24,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.white, width: 4),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: AppNetworkImage(url: page.heroImageUrl),
+                ),
               ),
             ),
           ),
@@ -388,9 +403,11 @@ class ServicesPage extends StatelessWidget {
             decoration: const BoxDecoration(
               border: Border(top: BorderSide(color: AppColors.ivoryBorder)),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 10,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.end,
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -496,11 +513,14 @@ class ServicesPage extends StatelessWidget {
                         color: AppColors.goldLight,
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        settings.phoneDisplay,
-                        style: AppTypography.body(
-                          size: 13.5,
-                          color: AppColors.textOnDark,
+                      Expanded(
+                        child: Text(
+                          settings.phoneDisplay,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.body(
+                            size: 13.5,
+                            color: AppColors.textOnDark,
+                          ),
                         ),
                       ),
                     ],
@@ -519,11 +539,14 @@ class ServicesPage extends StatelessWidget {
                         color: AppColors.goldLight,
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        (card['email'] ?? settings.emailPrimary).toString(),
-                        style: AppTypography.body(
-                          size: 13.5,
-                          color: AppColors.textOnDark,
+                      Expanded(
+                        child: Text(
+                          (card['email'] ?? settings.emailPrimary).toString(),
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.body(
+                            size: 13.5,
+                            color: AppColors.textOnDark,
+                          ),
                         ),
                       ),
                     ],

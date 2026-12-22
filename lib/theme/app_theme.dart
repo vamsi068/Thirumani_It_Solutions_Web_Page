@@ -98,6 +98,10 @@ class AppColors {
 }
 
 class AppTypography {
+  static final String? _displayFamily = GoogleFonts.playfairDisplay().fontFamily;
+  static final String? _bodyFamily = GoogleFonts.inter().fontFamily;
+  static final String? _scriptFamily = GoogleFonts.greatVibes().fontFamily;
+
   static TextStyle display({
     double size = 32,
     FontWeight weight = FontWeight.w600,
@@ -106,7 +110,9 @@ class AppTypography {
     double height = 1.18,
     double letterSpacing = -0.2,
   }) {
-    return GoogleFonts.playfairDisplay(
+    return TextStyle(
+      fontFamily: _displayFamily,
+      fontFamilyFallback: const ['Playfair Display', 'Georgia', 'serif'],
       fontSize: size,
       fontWeight: weight,
       color: color,
@@ -124,7 +130,9 @@ class AppTypography {
     double letterSpacing = 0,
     FontStyle fontStyle = FontStyle.normal,
   }) {
-    return GoogleFonts.inter(
+    return TextStyle(
+      fontFamily: _bodyFamily,
+      fontFamilyFallback: const ['Inter', 'sans-serif'],
       fontSize: size,
       fontWeight: weight,
       color: color,
@@ -138,7 +146,9 @@ class AppTypography {
     double size = 32,
     Color color = AppColors.navy,
   }) {
-    return GoogleFonts.greatVibes(
+    return TextStyle(
+      fontFamily: _scriptFamily,
+      fontFamilyFallback: const ['Great Vibes', 'cursive'],
       fontSize: size,
       color: color,
       height: 1.1,

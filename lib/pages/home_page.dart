@@ -1,7 +1,10 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/animated_bg.dart';
+import '../widgets/tilt_card.dart';
 import '../widgets/ui_components.dart';
 
 class HomePage extends StatefulWidget {
@@ -54,40 +57,40 @@ class _HomePageState extends State<HomePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Hero Section
-        Container(
-          padding: EdgeInsets.symmetric(vertical: isMobile ? 36 : 48),
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.ivoryLight, AppColors.ivory],
-            ),
-          ),
-          child: PageContainer(
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        flex: 11,
-                        child: _buildHeroCopy(page, socialProof, isMobile),
-                      ),
-                      const SizedBox(width: 44),
-                      Expanded(
-                        flex: 9,
-                        child: _buildHeroVisual(page, heroCards, isMobile),
-                      ),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildHeroCopy(page, socialProof, isMobile),
-                      const SizedBox(height: 36),
-                      _buildHeroVisual(page, heroCards, isMobile),
-                    ],
-                  ),
+        // 1. 3D Animated Hero Section (Supabase-driven with floating 3D orbs & tilt)
+        ClipRect(
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBg(dark: true)),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: isMobile ? 42 : 62),
+                child: PageContainer(
+                  child: isDesktop
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              flex: 11,
+                              child: _buildHeroCopy(page, socialProof, isMobile),
+                            ),
+                            const SizedBox(width: 44),
+                            Expanded(
+                              flex: 9,
+                              child: _buildHeroVisual(page, heroCards, isMobile),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _buildHeroCopy(page, socialProof, isMobile),
+                            const SizedBox(height: 36),
+                            _buildHeroVisual(page, heroCards, isMobile),
+                          ],
+                        ),
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -157,7 +160,9 @@ class _HomePageState extends State<HomePage> {
                     return Wrap(
                       spacing: 24,
                       runSpacing: 24,
-                      children: homeServices.map((service) {
+                      children: homeServices.asMap().entries.map((entry) {
+                        final idx = entry.key;
+                        final service = entry.value;
                         return SizedBox(
                           width: cardW,
                           child: HoverCard(
@@ -217,7 +222,10 @@ class _HomePageState extends State<HomePage> {
                               ],
                             ),
                           ),
-                        );
+                        )
+                            .animate(delay: (100 * idx).ms)
+                            .fadeIn(duration: 500.ms)
+                            .slideY(begin: 0.18, end: 0);
                       }).toList(),
                     );
                   },
@@ -293,33 +301,39 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
 
-        // 6. Portfolio Navy Band
-        Container(
-          padding: const EdgeInsets.symmetric(vertical: 46),
-          decoration: const BoxDecoration(gradient: AppColors.gradNavy),
-          child: PageContainer(
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 240,
-                        child: _buildPortfolioBandIntro(portfolioSection),
-                      ),
-                      const SizedBox(width: 28),
-                      Expanded(
-                        child: _buildPortfolioMiniGrid(filteredPortfolio),
-                      ),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildPortfolioBandIntro(portfolioSection),
-                      const SizedBox(height: 24),
-                      _buildPortfolioMiniGrid(filteredPortfolio),
-                    ],
-                  ),
+        // 6. Portfolio Navy Band with 3D Animated Orbs
+        ClipRect(
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AnimatedBg(dark: true)),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 46),
+                child: PageContainer(
+                  child: isDesktop
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 240,
+                              child: _buildPortfolioBandIntro(portfolioSection),
+                            ),
+                            const SizedBox(width: 28),
+                            Expanded(
+                              child: _buildPortfolioMiniGrid(filteredPortfolio),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _buildPortfolioBandIntro(portfolioSection),
+                            const SizedBox(height: 24),
+                            _buildPortfolioMiniGrid(filteredPortfolio),
+                          ],
+                        ),
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -352,20 +366,27 @@ class _HomePageState extends State<HomePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        EyebrowLabel(text: page.heroEyebrow),
+        EyebrowLabel(text: page.heroEyebrow, onDark: true)
+            .animate()
+            .fadeIn(duration: 500.ms)
+            .slideX(begin: -0.1, end: 0),
         const SizedBox(height: 14),
         RichHeadline(
           parts: page.heroTitleParts,
-          fontSize: isMobile ? 34 : 50,
-        ),
+          fontSize: isMobile ? 34 : 52,
+          onDark: true,
+        ).animate(delay: 120.ms).fadeIn(duration: 700.ms).slideY(begin: 0.25, end: 0),
         const SizedBox(height: 16),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 540),
           child: Text(
             page.heroLead,
-            style: AppTypography.body(size: 16),
+            style: AppTypography.body(
+              size: 16,
+              color: AppColors.textOnDarkMuted,
+            ),
           ),
-        ),
+        ).animate(delay: 260.ms).fadeIn(duration: 600.ms).slideY(begin: 0.2, end: 0),
         const SizedBox(height: 26),
         Wrap(
           spacing: 14,
@@ -374,18 +395,21 @@ class _HomePageState extends State<HomePage> {
             if (page.heroPrimaryCta != null)
               LuxuryButton(
                 label: page.heroPrimaryCta!.label,
-                variant: LuxuryButtonVariant.primary,
+                variant: LuxuryButtonVariant.gold,
                 onPressed: () => widget.onCtaAction(page.heroPrimaryCta!),
               ),
             if (page.heroSecondaryCta != null)
               LuxuryButton(
                 label: page.heroSecondaryCta!.label,
-                variant: LuxuryButtonVariant.outline,
+                variant: LuxuryButtonVariant.outlineLight,
                 leadingIcon: Icons.play_circle_outline_rounded,
                 onPressed: () => widget.onCtaAction(page.heroSecondaryCta!),
               ),
           ],
-        ),
+        )
+            .animate(delay: 400.ms)
+            .fadeIn(duration: 550.ms)
+            .scale(begin: const Offset(0.92, 0.92), end: const Offset(1, 1)),
         const SizedBox(height: 28),
         Wrap(
           spacing: 16,
@@ -407,8 +431,8 @@ class _HomePageState extends State<HomePage> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: AppColors.white,
-                              width: 2.5,
+                              color: AppColors.goldLight,
+                              width: 2,
                             ),
                           ),
                           child: ClipOval(
@@ -426,7 +450,7 @@ class _HomePageState extends State<HomePage> {
                   '★★★★★',
                   style: AppTypography.body(
                     size: 14,
-                    color: AppColors.gold,
+                    color: AppColors.goldLight,
                     letterSpacing: 2,
                     height: 1.1,
                   ),
@@ -439,14 +463,14 @@ class _HomePageState extends State<HomePage> {
                         style: AppTypography.body(
                           size: 12.5,
                           weight: FontWeight.w700,
-                          color: AppColors.navy,
+                          color: AppColors.white,
                         ),
                       ),
                       TextSpan(
                         text: (socialProof['rating_text'] ?? '').toString(),
                         style: AppTypography.body(
                           size: 12.5,
-                          color: AppColors.textMuted,
+                          color: AppColors.textOnDarkMuted,
                         ),
                       ),
                     ],
@@ -454,7 +478,11 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
-            Container(width: 1, height: 32, color: AppColors.ivoryBorder),
+            Container(
+              width: 1,
+              height: 32,
+              color: AppColors.gold.withValues(alpha: 0.35),
+            ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -463,7 +491,7 @@ class _HomePageState extends State<HomePage> {
                   style: AppTypography.body(
                     size: 13,
                     weight: FontWeight.w600,
-                    color: AppColors.navy,
+                    color: AppColors.white,
                     height: 1.35,
                   ),
                 ),
@@ -471,14 +499,14 @@ class _HomePageState extends State<HomePage> {
                   (socialProof['trust_line2'] ?? '').toString(),
                   style: AppTypography.body(
                     size: 12.5,
-                    color: AppColors.textBody,
+                    color: AppColors.textOnDarkMuted,
                     height: 1.35,
                   ),
                 ),
               ],
             ),
           ],
-        ),
+        ).animate(delay: 520.ms).fadeIn(duration: 600.ms),
       ],
     );
   }
@@ -506,176 +534,158 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
           ),
-          // Main hero photo
+          // Main 3D tilt hero photo (Positioned is direct child of Stack)
           Positioned(
             left: isMobile ? 0 : 18,
             right: isMobile ? 0 : 28,
             top: 24,
             bottom: 24,
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.white, width: 4),
-                boxShadow: AppColors.shadowLg,
+            child: TiltCard(
+              borderRadius: 20,
+              maxTilt: 0.22,
+              hoverScale: 1.02,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: AppColors.gold.withValues(alpha: 0.55),
+                    width: 3,
+                  ),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(17),
+                  child: AppNetworkImage(url: page.heroImageUrl),
+                ),
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: AppNetworkImage(url: page.heroImageUrl),
-              ),
-            ),
+            ).animate(delay: 150.ms).fadeIn(duration: 500.ms).scale(
+                  begin: const Offset(0.95, 0.95),
+                  end: const Offset(1, 1),
+                ),
           ),
-          // Floating Mobile App Mockup
+          // Floating Mobile App Mockup (levitating in 3D, Positioned is direct child)
           if (!isMobile)
             Positioned(
               top: 0,
               right: 6,
               width: 168,
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: AppColors.navy, width: 3),
-                  boxShadow: AppColors.shadowLg,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        gradient: AppColors.gradNavy,
-                        borderRadius: BorderRadius.circular(13),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            (heroCards['phone_brand'] ?? '').toString(),
-                            style: AppTypography.body(
-                              size: 9.5,
-                              weight: FontWeight.w600,
-                              color: AppColors.goldLight,
-                              height: 1.2,
-                            ),
-                          ),
-                          Text(
-                            (heroCards['phone_greeting'] ?? '').toString(),
-                            style: AppTypography.display(
-                              size: 13.5,
-                              color: AppColors.white,
-                            ),
-                          ),
-                        ],
-                      ),
+              child: RepaintBoundary(
+                child: TiltCard(
+                  borderRadius: 22,
+                  maxTilt: 0.24,
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(color: AppColors.gold, width: 2.5),
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      (heroCards['phone_chart_title'] ?? '').toString(),
-                      style: AppTypography.body(
-                        size: 10,
-                        weight: FontWeight.w600,
-                        color: AppColors.navy,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    SizedBox(
-                      height: 46,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [0.38, 0.64, 0.52, 0.82, 0.95]
-                            .asMap()
-                            .entries
-                            .map((entry) {
-                          return Expanded(
-                            child: Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 2),
-                              height: 46 * entry.value,
-                              decoration: BoxDecoration(
-                                color: entry.key.isOdd
-                                    ? AppColors.gold
-                                    : AppColors.navy,
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            gradient: AppColors.gradNavy,
+                            borderRadius: BorderRadius.circular(13),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                (heroCards['phone_brand'] ?? '').toString(),
+                                style: AppTypography.body(
+                                  size: 9.5,
+                                  weight: FontWeight.w600,
+                                  color: AppColors.goldLight,
+                                  height: 1.2,
                                 ),
                               ),
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          (heroCards['phone_metric_label'] ?? '').toString(),
-                          style: AppTypography.body(
-                            size: 10,
-                            color: AppColors.textMuted,
+                              Text(
+                                (heroCards['phone_greeting'] ?? '').toString(),
+                                style: AppTypography.display(
+                                  size: 13.5,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
+                        const SizedBox(height: 8),
                         Text(
-                          (heroCards['phone_metric_value'] ?? '').toString(),
+                          (heroCards['phone_chart_title'] ?? '').toString(),
                           style: AppTypography.body(
-                            size: 10.5,
-                            weight: FontWeight.w700,
+                            size: 10,
+                            weight: FontWeight.w600,
                             color: AppColors.navy,
                           ),
                         ),
+                        const SizedBox(height: 6),
+                        SizedBox(
+                          height: 46,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [0.38, 0.64, 0.52, 0.82, 0.95]
+                                .asMap()
+                                .entries
+                                .map((entry) {
+                              return Expanded(
+                                child: Container(
+                                  margin:
+                                      const EdgeInsets.symmetric(horizontal: 2),
+                                  height: 46 * entry.value,
+                                  decoration: BoxDecoration(
+                                    color: entry.key.isOdd
+                                        ? AppColors.gold
+                                        : AppColors.navy,
+                                    borderRadius: const BorderRadius.vertical(
+                                      top: Radius.circular(4),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              (heroCards['phone_metric_label'] ?? '').toString(),
+                              style: AppTypography.body(
+                                size: 10,
+                                color: AppColors.textMuted,
+                              ),
+                            ),
+                            Text(
+                              (heroCards['phone_metric_value'] ?? '').toString(),
+                              style: AppTypography.body(
+                                size: 10.5,
+                                weight: FontWeight.w700,
+                                color: AppColors.navy,
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
-              ),
+              )
+                  .animate(onPlay: (c) => c.repeat(reverse: true))
+                  .moveY(
+                    begin: 0,
+                    end: -8,
+                    duration: 2800.ms,
+                    curve: Curves.easeInOut,
+                  ),
             ),
-          // Floating Dev Stack Card
+          // Floating Dev Stack Card (levitating, Positioned is direct child)
           Positioned(
             left: 0,
             bottom: isMobile ? 10 : 48,
-            child: _floatingGlassCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '</>',
-                        style: AppTypography.body(
-                          size: 15,
-                          weight: FontWeight.w800,
-                          color: AppColors.goldDark,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        (heroCards['left_title'] ?? '').toString(),
-                        style: AppTypography.body(
-                          size: 13.5,
-                          weight: FontWeight.w700,
-                          color: AppColors.navy,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Text(
-                    (heroCards['left_sub'] ?? '').toString(),
-                    style: AppTypography.body(
-                      size: 11.5,
-                      color: AppColors.textMuted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          // Floating Satisfaction Card
-          if (!isMobile)
-            Positioned(
-              right: 0,
-              bottom: 6,
+            child: RepaintBoundary(
               child: _floatingGlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -683,43 +693,102 @@ class _HomePageState extends State<HomePage> {
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const IconBadge(
-                          icon: Icons.verified_user_outlined,
-                          size: 32,
+                        Text(
+                          '</>',
+                          style: AppTypography.body(
+                            size: 15,
+                            weight: FontWeight.w800,
+                            color: AppColors.goldDark,
+                          ),
                         ),
-                        const SizedBox(width: 10),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              (heroCards['right_title'] ?? '').toString(),
-                              style: AppTypography.body(
-                                size: 13,
-                                weight: FontWeight.w700,
-                                color: AppColors.navy,
-                                height: 1.2,
-                              ),
-                            ),
-                            Text(
-                              (heroCards['right_sub'] ?? '').toString(),
-                              style: AppTypography.body(
-                                size: 11,
-                                color: AppColors.textMuted,
-                                height: 1.2,
-                              ),
-                            ),
-                          ],
+                        const SizedBox(width: 8),
+                        Text(
+                          (heroCards['left_title'] ?? '').toString(),
+                          style: AppTypography.body(
+                            size: 13.5,
+                            weight: FontWeight.w700,
+                            color: AppColors.navy,
+                          ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
-                    CustomPaint(
-                      size: const Size(140, 22),
-                      painter: _SparklinePainter(),
+                    Text(
+                      (heroCards['left_sub'] ?? '').toString(),
+                      style: AppTypography.body(
+                        size: 11.5,
+                        color: AppColors.textMuted,
+                      ),
                     ),
                   ],
                 ),
               ),
+            )
+                .animate(onPlay: (c) => c.repeat(reverse: true))
+                .moveY(
+                  begin: 0,
+                  end: 7,
+                  duration: 3400.ms,
+                  curve: Curves.easeInOut,
+                ),
+          ),
+          // Floating Satisfaction Card (levitating, Positioned is direct child)
+          if (!isMobile)
+            Positioned(
+              right: 0,
+              bottom: 6,
+              child: RepaintBoundary(
+                child: _floatingGlassCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const IconBadge(
+                            icon: Icons.verified_user_outlined,
+                            size: 32,
+                          ),
+                          const SizedBox(width: 10),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                (heroCards['right_title'] ?? '').toString(),
+                                style: AppTypography.body(
+                                  size: 13,
+                                  weight: FontWeight.w700,
+                                  color: AppColors.navy,
+                                  height: 1.2,
+                                ),
+                              ),
+                              Text(
+                                (heroCards['right_sub'] ?? '').toString(),
+                                style: AppTypography.body(
+                                  size: 11,
+                                  color: AppColors.textMuted,
+                                  height: 1.2,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      CustomPaint(
+                        size: const Size(140, 22),
+                        painter: _SparklinePainter(),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+                  .animate(onPlay: (c) => c.repeat(reverse: true))
+                  .moveY(
+                    begin: 0,
+                    end: -7,
+                    duration: 3800.ms,
+                    curve: Curves.easeInOut,
+                  ),
             ),
         ],
       ),
