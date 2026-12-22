@@ -15,8 +15,8 @@ class TiltCard extends StatefulWidget {
     super.key,
     required this.child,
     this.borderRadius = 20,
-    this.maxTilt = 0.18,
-    this.hoverScale = 1.025,
+    this.maxTilt = 0.34,
+    this.hoverScale = 1.05,
     this.showGlare = true,
     this.shadowColor,
   });
