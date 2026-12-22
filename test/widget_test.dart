@@ -1,30 +1,40 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:thirumani_it_solutions_web_page/main.dart';
+import 'package:thirumani_it_solutions_web_page/models/site_models.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('SiteSettings deserializes Supabase JSON cleanly', () {
+    final settings = SiteSettings.fromJson({
+      'brand_name': 'THIRUMANI',
+      'brand_sub': 'IT SOLUTIONS',
+      'brand_tagline': 'Technology • Trust • Transformation',
+      'footer_description': 'Test description',
+      'phone_display': '+91 8885999948',
+      'phone_href': 'tel:+918885999948',
+      'landline': '+91 866 258 9010',
+      'email_primary': 'hello@thirumaniitsolutions.com',
+      'email_info': 'info@thirumaniitsolutions.com',
+      'email_support': 'support@thirumaniitsolutions.com',
+      'address_line1': 'Thirumani IT Solutions',
+      'address_line2': 'Vijayawada, AP',
+      'working_hours': 'Mon-Sat',
+      'working_hours_closed': 'Sun Closed',
+      'map_lat': 16.501621,
+      'map_lng': 80.670991,
+      'copyright_text': '© 2026 Thirumani',
+      'cta_header_label': 'Get a Quote →',
+      'nav_links': [
+        {'label': 'Home', 'route': '/'},
+      ],
+      'footer_quick_links': [],
+      'footer_service_links': [],
+      'footer_bottom_links': [],
+      'social_links': [],
+      'quote_services': ['Web Development'],
+      'contact_project_types': ['Web Development'],
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(settings.brandName, 'THIRUMANI');
+    expect(settings.navLinks.length, 1);
+    expect(settings.navLinks.first.route, '/');
   });
 }
