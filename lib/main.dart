@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'config/supabase_config.dart';
 import 'models/site_models.dart';
 import 'pages/about_page.dart';
 import 'pages/blog_page.dart';
@@ -198,20 +197,37 @@ class _LoadingScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ThirumaniMark(size: 56),
-            const SizedBox(height: 20),
-            const SizedBox(
-              width: 28,
-              height: 28,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.5,
-                color: AppColors.goldDark,
+            const ThirumaniMark(size: 72),
+            const SizedBox(height: 18),
+            Text(
+              'THIRUMANI',
+              style: AppTypography.display(
+                size: 30,
+                weight: FontWeight.w700,
+                color: AppColors.navy,
+                letterSpacing: 2.2,
+                height: 1.0,
               ),
             ),
-            const SizedBox(height: 16),
-            Text(
-              'Loading content from Supabase...',
-              style: AppTypography.body(size: 14, color: AppColors.textMuted),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(width: 18, height: 1, color: AppColors.gold),
+                const SizedBox(width: 8),
+                Text(
+                  'IT SOLUTIONS',
+                  style: AppTypography.body(
+                    size: 12,
+                    weight: FontWeight.w600,
+                    color: AppColors.goldDark,
+                    letterSpacing: 3.4,
+                    height: 1.0,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(width: 18, height: 1, color: AppColors.gold),
+              ],
             ),
           ],
         ),
@@ -235,53 +251,40 @@ class _BackendErrorScreen extends StatelessWidget {
       backgroundColor: AppColors.ivory,
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 620),
+          constraints: const BoxConstraints(maxWidth: 460),
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: HoverCard(
+              enable3dTilt: false,
               goldTopBar: true,
               padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
-                    children: [
-                      ThirumaniMark(size: 40),
-                      SizedBox(width: 12),
-                      EyebrowLabel(text: 'SUPABASE BACKEND REQUIRED'),
-                    ],
+                  const BrandLogo(
+                    brandName: 'THIRUMANI',
+                    brandSub: 'IT SOLUTIONS',
+                    markSize: 44,
+                    nameFontSize: 22,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
                   Text(
-                    'Waiting for Supabase Tables',
-                    style: AppTypography.display(size: 28),
+                    'Temporarily Unavailable',
+                    textAlign: TextAlign.center,
+                    style: AppTypography.display(size: 24),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   Text(
-                    'All website content is loaded dynamically from Supabase (no hardcoded fallback). Run supabase_setup.sql once in your Supabase SQL Editor, then click Retry.',
-                    style: AppTypography.body(size: 14.5),
-                  ),
-                  const SizedBox(height: 16),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: AppColors.ivoryWarm,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppColors.ivoryBorder),
-                    ),
-                    child: SelectableText(
-                      'Endpoint: ${SupabaseConfig.restBaseUrl}\nError: $error',
-                      style: AppTypography.body(
-                        size: 12.5,
-                        color: AppColors.navy,
-                      ),
+                    'Please check your internet connection and try again.',
+                    textAlign: TextAlign.center,
+                    style: AppTypography.body(
+                      size: 14,
+                      color: AppColors.textMuted,
                     ),
                   ),
                   const SizedBox(height: 22),
                   LuxuryButton(
-                    label: 'Retry Connection →',
+                    label: 'Try Again →',
                     onPressed: onRetry,
                   ),
                 ],

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
+import '../security/security_guard.dart';
 import '../state/site_controller.dart';
 import '../theme/app_theme.dart';
 import 'ui_components.dart';
@@ -44,11 +45,13 @@ class _QuoteModalDialogState extends State<_QuoteModalDialog> {
   final _emailCtrl = TextEditingController();
   final _briefCtrl = TextEditingController();
   late String _selectedService;
+  late final DateTime _mountedAt;
   bool _submitting = false;
 
   @override
   void initState() {
     super.initState();
+    _mountedAt = DateTime.now();
     final options = widget.settings.quoteServices;
     if (options.isNotEmpty) {
       final preset = (widget.presetService ?? '').toLowerCase();
@@ -75,6 +78,10 @@ class _QuoteModalDialogState extends State<_QuoteModalDialog> {
     setState(() => _submitting = true);
 
     try {
+      FormRateLimiter.checkAndRecord(
+        formKey: 'quote_modal',
+        formMountedAt: _mountedAt,
+      );
       await widget.controller.submitQuote(
         fullName: _nameCtrl.text,
         phone: _phoneCtrl.text,
@@ -86,11 +93,11 @@ class _QuoteModalDialogState extends State<_QuoteModalDialog> {
       Navigator.of(context).pop();
       showLuxuryToast(
         context,
-        'Thank you! Your quote request has been saved. We will contact you within 24 hours.',
+        'Thank you! Your quote request has been received. We will contact you within 24 hours.',
       );
     } catch (e) {
       if (!mounted) return;
-      showLuxuryToast(context, 'Could not submit quote request: $e');
+      showLuxuryToast(context, e.toString());
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -187,9 +194,16 @@ class _QuoteModalDialogState extends State<_QuoteModalDialog> {
                 TextFormField(
                   controller: _briefCtrl,
                   maxLines: 4,
+                  maxLength: 1000,
                   decoration: const InputDecoration(
                     hintText:
                         'Tell us about your goals, timeline, and features...',
+                    counterText: '',
+                  ),
+                  validator: (v) => SecurityGuard.validateMessage(
+                    v,
+                    requiredField: false,
+                    maxLength: 1000,
                   ),
                 ),
                 const SizedBox(height: 22),
@@ -221,8 +235,7 @@ class _QuoteModalDialogState extends State<_QuoteModalDialog> {
           TextFormField(
             controller: _nameCtrl,
             decoration: const InputDecoration(hintText: 'Your full name'),
-            validator: (v) =>
-                (v == null || v.trim().isEmpty) ? 'Required' : null,
+            validator: SecurityGuard.validateName,
           ),
         ],
       );
@@ -242,8 +255,7 @@ class _QuoteModalDialogState extends State<_QuoteModalDialog> {
           TextFormField(
             controller: _phoneCtrl,
             decoration: InputDecoration(hintText: widget.settings.phoneDisplay),
-            validator: (v) =>
-                (v == null || v.trim().isEmpty) ? 'Required' : null,
+            validator: SecurityGuard.validatePhone,
           ),
         ],
       );
@@ -264,11 +276,7 @@ class _QuoteModalDialogState extends State<_QuoteModalDialog> {
             controller: _emailCtrl,
             keyboardType: TextInputType.emailAddress,
             decoration: const InputDecoration(hintText: 'you@company.com'),
-            validator: (v) {
-              if (v == null || v.trim().isEmpty) return 'Required';
-              if (!v.contains('@')) return 'Invalid email';
-              return null;
-            },
+            validator: SecurityGuard.validateEmail,
           ),
         ],
       );

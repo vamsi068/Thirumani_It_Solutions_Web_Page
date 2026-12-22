@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thirumani_it_solutions_web_page/main.dart';
 import 'package:thirumani_it_solutions_web_page/models/site_models.dart';
+import 'package:thirumani_it_solutions_web_page/security/security_guard.dart';
 import 'package:thirumani_it_solutions_web_page/services/supabase_service.dart';
 import 'package:thirumani_it_solutions_web_page/state/site_controller.dart';
 
@@ -399,5 +400,34 @@ void main() {
         reason: 'Route $route threw an exception on mobile',
       );
     }
+  });
+
+  test('SecurityGuard blocks XSS, unsafe URLs, and rapid form spam', () {
+    expect(SecurityGuard.isSafeExternalUrl('https://thirumani.com'), isTrue);
+    expect(SecurityGuard.isSafeExternalUrl('tel:+918885999948'), isTrue);
+    expect(SecurityGuard.isSafeExternalUrl('mailto:hello@test.com'), isTrue);
+    expect(SecurityGuard.isSafeExternalUrl('javascript:alert(1)'), isFalse);
+    expect(SecurityGuard.isSafeExternalUrl('data:text/html,<script>'), isFalse);
+
+    expect(SecurityGuard.isSafeImageUrl('https://images.unsplash.com/a.jpg'), isTrue);
+    expect(SecurityGuard.isSafeImageUrl('http://insecure.example/a.jpg'), isFalse);
+
+    expect(
+      SecurityGuard.validateMessage('<script>alert(1)</script>', requiredField: true),
+      isNotNull,
+    );
+    expect(SecurityGuard.validateEmail('bad-email'), isNotNull);
+    expect(SecurityGuard.validateEmail('hello@thirumani.com'), isNull);
+
+    FormRateLimiter.resetForTest();
+    final oldMount = DateTime.now().subtract(const Duration(seconds: 5));
+    FormRateLimiter.checkAndRecord(formKey: 'test_form', formMountedAt: oldMount);
+    expect(
+      () => FormRateLimiter.checkAndRecord(
+        formKey: 'test_form',
+        formMountedAt: oldMount,
+      ),
+      throwsA(isA<SecurityValidationException>()),
+    );
   });
 }

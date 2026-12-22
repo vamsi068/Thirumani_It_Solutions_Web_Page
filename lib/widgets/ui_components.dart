@@ -3,14 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/site_models.dart';
+import '../security/security_guard.dart';
 import '../theme/app_theme.dart';
 import 'animated_bg.dart';
 import 'tilt_card.dart';
 
 Future<void> launchExternalUri(String rawUrl) async {
-  final trimmed = rawUrl.trim();
-  if (trimmed.isEmpty || trimmed == '#') return;
-  final uri = Uri.tryParse(trimmed);
+  if (!SecurityGuard.isSafeExternalUrl(rawUrl)) return;
+  final uri = Uri.tryParse(rawUrl.trim());
   if (uri == null) return;
   try {
     await launchUrl(uri, mode: LaunchMode.platformDefault);
@@ -1068,7 +1068,7 @@ class AppNetworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (url.isEmpty) {
+    if (!SecurityGuard.isSafeImageUrl(url)) {
       return Container(
         width: width,
         height: height,

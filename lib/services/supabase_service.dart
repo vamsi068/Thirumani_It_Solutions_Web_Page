@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config/supabase_config.dart';
 import '../models/site_models.dart';
+import '../security/security_guard.dart';
 
 class SupabaseApiException implements Exception {
   final int statusCode;
@@ -11,13 +13,42 @@ class SupabaseApiException implements Exception {
   const SupabaseApiException(this.statusCode, this.message);
 
   @override
-  String toString() => 'SupabaseApiException($statusCode): $message';
+  String toString() => message;
 }
 
-/// Pure REST client talking directly to Supabase PostgREST using the user's
-/// publishable API key (`apikey` header) and REST base URL.
+/// Hardened REST client talking directly to Supabase PostgREST.
+/// Enforces:
+/// - Strict table allowlists for read and write operations
+/// - HTTPS-only pinned Supabase host validation
+/// - Request timeouts (12s) to prevent hung connections
+/// - Client-side input sanitization & XSS blocking before submission
+/// - Sanitized user-facing error messages (never exposes raw DB internals)
 class SupabaseService {
   final http.Client _client;
+
+  static const Set<String> _allowedReadTables = {
+    'site_settings',
+    'page_contents',
+    'trusted_brands',
+    'services',
+    'process_steps',
+    'portfolio_projects',
+    'pricing_plans',
+    'blog_posts',
+    'testimonials',
+    'about_missions',
+    'core_values',
+    'milestones',
+    'team_members',
+    'faqs',
+    'brand_swatches',
+  };
+
+  static const Set<String> _allowedWriteTables = {
+    'quote_requests',
+    'contact_messages',
+    'newsletter_subscribers',
+  };
 
   SupabaseService({http.Client? client}) : _client = client ?? http.Client();
 
@@ -32,31 +63,49 @@ class SupabaseService {
         'Prefer': 'return=minimal',
       };
 
+  Uri _buildPinnedUri(String table, {Map<String, String>? queryParameters}) {
+    final baseUri = Uri.parse(SupabaseConfig.restBaseUrl);
+    if (baseUri.scheme != 'https' || !baseUri.host.endsWith('.supabase.co')) {
+      throw const SupabaseApiException(
+        403,
+        'Blocked request to untrusted backend host.',
+      );
+    }
+    return Uri.parse('${SupabaseConfig.restBaseUrl}/$table')
+        .replace(queryParameters: queryParameters);
+  }
+
   Future<List<Map<String, dynamic>>> _fetchTable(
     String table, {
     String? orderBy,
   }) async {
+    if (!_allowedReadTables.contains(table)) {
+      throw const SupabaseApiException(403, 'Blocked unauthorized table read.');
+    }
+
     final query = <String, String>{'select': '*'};
     if (orderBy != null && orderBy.isNotEmpty) {
       query['order'] = orderBy;
     }
 
-    final uri = Uri.parse('${SupabaseConfig.restBaseUrl}/$table')
-        .replace(queryParameters: query);
+    final uri = _buildPinnedUri(table, queryParameters: query);
 
-    final response = await _client.get(uri, headers: _readHeaders);
+    final http.Response response;
+    try {
+      response = await _client
+          .get(uri, headers: _readHeaders)
+          .timeout(SupabaseConfig.requestTimeout);
+    } on TimeoutException {
+      throw const SupabaseApiException(
+        408,
+        'Connection timed out while loading data. Please try again.',
+      );
+    }
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      String detail = response.body;
-      try {
-        final decoded = jsonDecode(response.body);
-        if (decoded is Map && decoded['message'] != null) {
-          detail = decoded['message'].toString();
-        }
-      } catch (_) {}
       throw SupabaseApiException(
         response.statusCode,
-        'Failed loading "$table": $detail',
+        'Could not load content right now (status ${response.statusCode}).',
       );
     }
 
@@ -69,25 +118,42 @@ class SupabaseService {
   }
 
   Future<void> _insertRow(String table, Map<String, dynamic> payload) async {
-    final uri = Uri.parse('${SupabaseConfig.restBaseUrl}/$table');
-    final response = await _client.post(
-      uri,
-      headers: _writeHeaders,
-      body: jsonEncode(payload),
-    );
+    if (!_allowedWriteTables.contains(table)) {
+      throw const SupabaseApiException(403, 'Blocked unauthorized table write.');
+    }
+
+    final uri = _buildPinnedUri(table);
+
+    final http.Response response;
+    try {
+      response = await _client
+          .post(uri, headers: _writeHeaders, body: jsonEncode(payload))
+          .timeout(SupabaseConfig.requestTimeout);
+    } on TimeoutException {
+      throw const SupabaseApiException(
+        408,
+        'Request timed out. Please check your connection and try again.',
+      );
+    }
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      String detail = response.body;
+      // Surface safe rate-limit / duplicate feedback without leaking SQL details
+      String friendly = 'Unable to submit right now. Please try again shortly.';
       try {
         final decoded = jsonDecode(response.body);
-        if (decoded is Map && decoded['message'] != null) {
-          detail = decoded['message'].toString();
+        if (decoded is Map) {
+          final code = (decoded['code'] ?? '').toString();
+          final msg = (decoded['message'] ?? '').toString();
+          if (code == '23505') {
+            friendly = 'This email is already subscribed.';
+          } else if (code == 'P0001' && msg.isNotEmpty) {
+            friendly = msg;
+          } else if (code == '23514') {
+            friendly = 'Please check your input fields and try again.';
+          }
         }
       } catch (_) {}
-      throw SupabaseApiException(
-        response.statusCode,
-        'Failed submitting to "$table": $detail',
-      );
+      throw SupabaseApiException(response.statusCode, friendly);
     }
   }
 
@@ -114,7 +180,7 @@ class SupabaseService {
     if (results[0].isEmpty) {
       throw const SupabaseApiException(
         404,
-        'No row found in "site_settings". Run supabase_setup.sql in your Supabase SQL Editor.',
+        'No site settings found in Supabase. Run supabase_setup.sql first.',
       );
     }
 
@@ -151,12 +217,29 @@ class SupabaseService {
     required String service,
     required String projectBrief,
   }) {
+    final cleanName = SecurityGuard.sanitizeText(fullName, maxLength: 120);
+    final cleanPhone = SecurityGuard.sanitizeText(phone, maxLength: 25);
+    final cleanEmail =
+        SecurityGuard.sanitizeText(email, maxLength: 160).toLowerCase();
+    final cleanService = SecurityGuard.sanitizeText(service, maxLength: 120);
+    final cleanBrief =
+        SecurityGuard.sanitizeText(projectBrief, maxLength: 1000);
+
+    if (SecurityGuard.validateName(cleanName) != null ||
+        SecurityGuard.validatePhone(cleanPhone) != null ||
+        SecurityGuard.validateEmail(cleanEmail) != null ||
+        SecurityGuard.containsSuspiciousPayload(cleanBrief)) {
+      throw const SecurityValidationException(
+        'Invalid or unsafe input detected. Please review your details.',
+      );
+    }
+
     return _insertRow('quote_requests', {
-      'full_name': fullName.trim(),
-      'phone': phone.trim(),
-      'email': email.trim(),
-      'service': service.trim(),
-      'project_brief': projectBrief.trim(),
+      'full_name': cleanName,
+      'phone': cleanPhone,
+      'email': cleanEmail,
+      'service': cleanService,
+      'project_brief': cleanBrief,
     });
   }
 
@@ -168,19 +251,43 @@ class SupabaseService {
     required String message,
     required bool agreedTerms,
   }) {
+    final cleanName = SecurityGuard.sanitizeText(fullName, maxLength: 120);
+    final cleanPhone = SecurityGuard.sanitizeText(phone, maxLength: 25);
+    final cleanEmail =
+        SecurityGuard.sanitizeText(email, maxLength: 160).toLowerCase();
+    final cleanType = SecurityGuard.sanitizeText(projectType, maxLength: 120);
+    final cleanMsg = SecurityGuard.sanitizeText(message, maxLength: 500);
+
+    if (SecurityGuard.validateName(cleanName) != null ||
+        SecurityGuard.validatePhone(cleanPhone) != null ||
+        SecurityGuard.validateEmail(cleanEmail) != null ||
+        SecurityGuard.validateMessage(cleanMsg, requiredField: true) != null ||
+        !agreedTerms) {
+      throw const SecurityValidationException(
+        'Invalid or unsafe input detected. Please review your message.',
+      );
+    }
+
     return _insertRow('contact_messages', {
-      'full_name': fullName.trim(),
-      'phone': phone.trim(),
-      'email': email.trim(),
-      'project_type': projectType.trim(),
-      'message': message.trim(),
+      'full_name': cleanName,
+      'phone': cleanPhone,
+      'email': cleanEmail,
+      'project_type': cleanType,
+      'message': cleanMsg,
       'agreed_terms': agreedTerms,
     });
   }
 
   Future<void> submitNewsletterSubscription(String email) {
+    final cleanEmail =
+        SecurityGuard.sanitizeText(email, maxLength: 160).toLowerCase();
+    final err = SecurityGuard.validateEmail(cleanEmail);
+    if (err != null) {
+      throw SecurityValidationException(err);
+    }
+
     return _insertRow('newsletter_subscribers', {
-      'email': email.trim(),
+      'email': cleanEmail,
     });
   }
 }

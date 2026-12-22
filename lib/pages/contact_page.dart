@@ -2,6 +2,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
+import '../security/security_guard.dart';
 import '../state/site_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_bg.dart';
@@ -33,6 +34,7 @@ class _ContactPageState extends State<ContactPage> {
   final _emailCtrl = TextEditingController();
   final _messageCtrl = TextEditingController();
   late String _projectType;
+  late final DateTime _mountedAt;
   bool _agreed = true;
   bool _submitting = false;
   int _openFaqIndex = 0;
@@ -40,6 +42,7 @@ class _ContactPageState extends State<ContactPage> {
   @override
   void initState() {
     super.initState();
+    _mountedAt = DateTime.now();
     final types = widget.bundle.settings.contactProjectTypes;
     _projectType = types.isNotEmpty ? types.first : 'Web Development';
     _messageCtrl.addListener(() => setState(() {}));
@@ -66,6 +69,10 @@ class _ContactPageState extends State<ContactPage> {
 
     setState(() => _submitting = true);
     try {
+      FormRateLimiter.checkAndRecord(
+        formKey: 'contact_form',
+        formMountedAt: _mountedAt,
+      );
       await widget.controller.submitContact(
         fullName: _nameCtrl.text,
         phone: _phoneCtrl.text,
@@ -85,7 +92,7 @@ class _ContactPageState extends State<ContactPage> {
       );
     } catch (e) {
       if (!mounted) return;
-      showLuxuryToast(context, 'Failed to send message: $e');
+      showLuxuryToast(context, e.toString());
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -483,7 +490,7 @@ class _ContactPageState extends State<ContactPage> {
                 counterText: '',
               ),
               validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  SecurityGuard.validateMessage(v, requiredField: true),
             ),
             Align(
               alignment: Alignment.centerRight,
@@ -572,9 +579,11 @@ class _ContactPageState extends State<ContactPage> {
               isEmail ? TextInputType.emailAddress : TextInputType.text,
           decoration: InputDecoration(hintText: hint),
           validator: (v) {
-            if (v == null || v.trim().isEmpty) return 'Required';
-            if (isEmail && !v.contains('@')) return 'Invalid email';
-            return null;
+            if (isEmail) return SecurityGuard.validateEmail(v);
+            if (label.toLowerCase().contains('phone')) {
+              return SecurityGuard.validatePhone(v);
+            }
+            return SecurityGuard.validateName(v);
           },
         ),
       ],

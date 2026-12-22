@@ -2,6 +2,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/site_models.dart';
+import '../security/security_guard.dart';
 import '../state/site_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_bg.dart';
@@ -31,7 +32,14 @@ class _BlogPageState extends State<BlogPage> {
   String _searchQuery = '';
   int _testimonialOffset = 0;
   final _newsletterEmailCtrl = TextEditingController();
+  late final DateTime _mountedAt;
   bool _subscribing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _mountedAt = DateTime.now();
+  }
 
   @override
   void dispose() {
@@ -41,19 +49,24 @@ class _BlogPageState extends State<BlogPage> {
 
   Future<void> _submitNewsletter() async {
     final email = _newsletterEmailCtrl.text.trim();
-    if (email.isEmpty || !email.contains('@')) {
-      showLuxuryToast(context, 'Please enter a valid email address.');
+    final err = SecurityGuard.validateEmail(email);
+    if (err != null) {
+      showLuxuryToast(context, err);
       return;
     }
     setState(() => _subscribing = true);
     try {
+      FormRateLimiter.checkAndRecord(
+        formKey: 'newsletter',
+        formMountedAt: _mountedAt,
+      );
       await widget.controller.subscribeNewsletter(email);
       _newsletterEmailCtrl.clear();
       if (!mounted) return;
       showLuxuryToast(context, 'Subscribed! Welcome to Thirumani Tech Insights.');
     } catch (e) {
       if (!mounted) return;
-      showLuxuryToast(context, 'Subscription failed: $e');
+      showLuxuryToast(context, e.toString());
     } finally {
       if (mounted) setState(() => _subscribing = false);
     }
