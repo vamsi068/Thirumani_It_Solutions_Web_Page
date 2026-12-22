@@ -543,7 +543,7 @@ INSERT INTO public.page_contents (
         "Client-first approach in every engagement",
         "Engineering excellence with measurable impact"
       ],
-      "founder_signature": "Thirumani Rajan",
+      "founder_signature": "Thirumani Vamsi",
       "founder_role": "Founder & CEO",
       "founder_company": "Thirumani IT Solutions"
     },
@@ -1278,9 +1278,9 @@ INSERT INTO public.milestones (year, title, description, is_highlight, sort_orde
 
 -- 13. TEAM MEMBERS
 INSERT INTO public.team_members (name, role, photo_url, linkedin_url, sort_order) VALUES
-  ('Thirumani Rajan', 'Founder & CEO', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 1),
-  ('Priya Sharma', 'Chief Technology Officer', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 2),
-  ('Arun Kumar', 'Head of Delivery', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 3),
+  ('Thirumani Vamsi', 'Founder & CEO', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 1),
+  ('Vepanjeri Keerthisree Reddy', 'Chief Technology Officer', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 2),
+  ('Thirumani Sai Prasanth', 'Head of Delivery', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 3),
   ('Anitha Desai', 'Client Success Director', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 4);
 
 -- 14. FAQS

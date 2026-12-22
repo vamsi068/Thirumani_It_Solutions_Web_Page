@@ -306,7 +306,7 @@ SiteBundle _sampleBundle() {
     teamMembers: const [
       TeamMember(
         id: 1,
-        name: 'Thirumani Rajan',
+        name: 'Thirumani Vamsi',
         role: 'Founder & CEO',
         photoUrl: '',
         linkedinUrl: '#',
