@@ -403,49 +403,12 @@ class ServicesPage extends StatelessWidget {
             decoration: const BoxDecoration(
               border: Border(top: BorderSide(color: AppColors.ivoryBorder)),
             ),
-            child: Wrap(
-              spacing: 12,
-              runSpacing: 10,
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.end,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Starting From',
-                      style: AppTypography.body(
-                        size: 11.5,
-                        color: AppColors.textMuted,
-                      ),
-                    ),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: service.startingPrice,
-                            style: AppTypography.display(
-                              size: 23,
-                              weight: FontWeight.w700,
-                            ),
-                          ),
-                          TextSpan(
-                            text: ' ${service.priceUnit}',
-                            style: AppTypography.body(
-                              size: 12,
-                              color: AppColors.textMuted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                GoldLinkButton(
-                  label: 'Learn More →',
-                  onTap: () => onOpenQuote(service.title),
-                ),
-              ],
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: GoldLinkButton(
+                label: 'Learn More →',
+                onTap: () => onOpenQuote(service.title),
+              ),
             ),
           ),
         ],
@@ -529,7 +492,7 @@ class ServicesPage extends StatelessWidget {
                 const SizedBox(height: 6),
                 GestureDetector(
                   onTap: () => launchExternalUri(
-                    'mailto:${card['email'] ?? settings.emailPrimary}',
+                    'mailto:${settings.emailPrimary}',
                   ),
                   child: Row(
                     children: [
@@ -541,7 +504,7 @@ class ServicesPage extends StatelessWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          (card['email'] ?? settings.emailPrimary).toString(),
+                          settings.emailPrimary,
                           overflow: TextOverflow.ellipsis,
                           style: AppTypography.body(
                             size: 13.5,

@@ -309,12 +309,12 @@ INSERT INTO public.site_settings (
   'IT SOLUTIONS',
   'Technology • Trust • Transformation',
   'We build websites and mobile apps that help businesses grow with elegance and impact.',
-  '+91 8885999948',
+  '+91 88859 99948',
   'tel:+918885999948',
-  '+91 866 258 9010 (Landline)',
-  'hello@thirumaniitsolutions.com',
-  'info@thirumaniitsolutions.com',
-  'support@thirumaniitsolutions.com',
+  '',
+  'connect@thirumaniitsolution.info',
+  'connect@thirumaniitsolution.info',
+  '',
   'Thirumani IT Solutions',
   'Currency Nagar, Vijayawada, AP. 520007',
   'Mon – Sat : 9:30 AM – 7:00 PM',
@@ -338,44 +338,34 @@ INSERT INTO public.site_settings (
     {"label": "Services", "route": "/services"},
     {"label": "Portfolio", "route": "/portfolio"},
     {"label": "Pricing", "route": "/pricing"},
-    {"label": "Blog & Insights", "route": "/blog"},
-    {"label": "Brand Identity Guide", "route": "/brand-guide"}
+    {"label": "Blog & Insights", "route": "/blog"}
   ]'::jsonb,
   '[
     {"label": "Web Development", "route": "/services"},
     {"label": "Mobile App Development", "route": "/services"},
     {"label": "UI/UX Design", "route": "/services"},
-    {"label": "Cloud & IT Services", "route": "/services"},
     {"label": "Digital Marketing", "route": "/services"},
     {"label": "Custom Software", "route": "/services"}
   ]'::jsonb,
   '[
     {"label": "Privacy Policy", "route": "/contact"},
-    {"label": "Terms of Service", "route": "/contact"},
-    {"label": "Style Guide", "route": "/brand-guide"}
+    {"label": "Terms of Service", "route": "/contact"}
   ]'::jsonb,
+  '[]'::jsonb,
   '[
-    {"label": "LinkedIn", "code": "in", "url": "https://linkedin.com"},
-    {"label": "Instagram", "code": "ig", "url": "https://instagram.com"},
-    {"label": "X", "code": "X", "url": "https://x.com"},
-    {"label": "Facebook", "code": "f", "url": "https://facebook.com"}
+    "Web Development",
+    "Mobile App Development",
+    "UI/UX Design",
+    "E-commerce Solutions",
+    "Starter Plan",
+    "Business Plan",
+    "Premium Plan"
   ]'::jsonb,
   '[
     "Web Development",
     "Mobile App Development",
     "UI/UX Design",
     "E-commerce Solutions",
-    "Cloud Solutions",
-    "Starter Plan (₹9,999)",
-    "Business Plan (₹19,999)",
-    "Premium Plan (₹39,999)"
-  ]'::jsonb,
-  '[
-    "Web Development",
-    "Mobile App Development",
-    "UI/UX Design",
-    "E-commerce Solutions",
-    "Cloud & DevOps",
     "Custom Software / ERP"
   ]'::jsonb
 );
@@ -383,7 +373,7 @@ INSERT INTO public.site_settings (
 -- 2. TRUSTED BRANDS
 INSERT INTO public.trusted_brands (name, icon_key, sort_order) VALUES
   ('Sri Tabemashou', 'diamond', 1),
-  ('Find My Stor', 'location', 2),
+  ('Find My Store', 'location', 2),
   ('Sri Rajlakshmi Automobiles', 'globe', 3);
 
 -- 3. PAGE CONTENTS (All 8 Pages)
@@ -415,7 +405,7 @@ INSERT INTO public.page_contents (
     ],
     "subtitle": "Get a free consultation and quote for your project.",
     "primary_cta": {"label": "Let’s Talk →", "action": "quote", "target": "Web Development"},
-    "secondary_cta": {"label": "or call +91 8885999948", "action": "tel", "target": "tel:+918885999948"},
+    "secondary_cta": {"label": "or call +91 88859 99948", "action": "tel", "target": "tel:+918885999948"},
     "highlights": []
   }'::jsonb,
   '{
@@ -428,7 +418,7 @@ INSERT INTO public.page_contents (
       "rating_bold": "4.9/5",
       "rating_text": "from 3+ clients",
       "trust_line1": "Trusted by 3+ businesses",
-      "trust_line2": "across India & globally"
+      "trust_line2": "across India"
     },
     "hero_cards": {
       "phone_brand": "THIRUMANI APP",
@@ -506,7 +496,7 @@ INSERT INTO public.page_contents (
     {"text": "The ", "italic": false},
     {"text": "Thirumani Way.", "italic": true}
   ]'::jsonb,
-  'Since 2018, Thirumani IT Solutions has partnered with ambitious businesses to design, build and scale intelligent technology that creates lasting value.',
+  'Founded in 2026, Thirumani IT Solutions partners with ambitious businesses to design, build and scale intelligent technology that creates lasting value.',
   'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80',
   '{"label": "Discover Our Story →", "action": "scroll", "target": "our-story"}'::jsonb,
   '{"label": "Our Services", "action": "route", "target": "/services"}'::jsonb,
@@ -530,20 +520,20 @@ INSERT INTO public.page_contents (
   }'::jsonb,
   '{
     "hero_badge_title": "Trusted by Enterprises",
-    "hero_badge_sub": "Across India, UAE & USA",
+    "hero_badge_sub": "Across India",
     "story": {
       "eyebrow": "OUR STORY",
       "title": "A Journey Rooted in Trust,\nDriven by Innovation.",
       "image_url": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
-      "badge_title": "EST. 2018",
-      "badge_sub": "Chennai, India",
-      "paragraph1": "Founded in 2018 in Chennai, Thirumani IT Solutions began with a simple vision — to make world-class technology accessible, reliable and human. From a small team of passionate engineers, we have grown into a full-service IT partner serving startups, SMEs and enterprises.",
+      "badge_title": "EST. 2026",
+      "badge_sub": "Vijayawada, India",
+      "paragraph1": "Founded in 2026 in Vijayawada, Thirumani IT Solutions began with a simple vision — to make world-class technology accessible, reliable and human. From a focused team of passionate engineers, we partner with startups, SMEs and growing businesses to deliver modern digital products.",
       "paragraph2": "Today, our multidisciplinary team crafts cloud, software, data and digital solutions that are secure, scalable and beautifully engineered — always with purpose.",
       "checks": [
         "Client-first approach in every engagement",
         "Engineering excellence with measurable impact"
       ],
-      "founder_signature": "Thirumani Vamsi",
+      "founder_signature": "Sai Prasanth",
       "founder_role": "Founder & CEO",
       "founder_company": "Thirumani IT Solutions"
     },
@@ -609,7 +599,7 @@ INSERT INTO public.page_contents (
       ],
       "description": "Tell us about your project and get a free consultation & quote within 24 hours.",
       "cta_label": "Get Free Consultation →",
-      "email": "hello@thirumaniit.com"
+      "email": "connect@thirumaniitsolution.info"
     },
     "why_choose": {
       "title_parts": [
@@ -690,11 +680,11 @@ INSERT INTO public.page_contents (
     ],
     "subtitle": "Have a unique idea? Talk to our experts for a tailored quote — websites, apps & complete digital solutions.",
     "primary_cta": {"label": "Talk to Our Team →", "action": "quote", "target": "Custom Solution"},
-    "secondary_cta": {"label": "Call +91 8885999948", "action": "tel", "target": "tel:+918885999948"},
+    "secondary_cta": {"label": "Call +91 88859 99948", "action": "tel", "target": "tel:+918885999948"},
     "highlights": []
   }'::jsonb,
   '{
-    "promo_text": "Website from ₹9,999 • App from ₹24,999",
+    "promo_text": "",
     "sub_note": "One-time payment • Free domain guidance ✓",
     "trust_strip": [
       {"icon": "shield", "label": "100% Transparent Pricing"},
@@ -794,7 +784,7 @@ INSERT INTO public.page_contents (
     ],
     "subtitle": "",
     "primary_cta": {"label": "Get Free Consultation →", "action": "quote", "target": "Free Consultation"},
-    "secondary_cta": {"label": "Call +91 8885999948", "action": "tel", "target": "tel:+918885999948"},
+    "secondary_cta": {"label": "Call +91 88859 99948", "action": "tel", "target": "tel:+918885999948"},
     "highlights": []
   }'::jsonb,
   '{
@@ -858,8 +848,8 @@ INSERT INTO public.page_contents (
     ],
     "stationery": {
       "website": "www.thirumaniit.com",
-      "email": "hello@thirumaniit.com",
-      "phone": "+91 8885999948",
+      "email": "connect@thirumaniitsolution.info",
+      "phone": "+91 88859 99948",
       "city": "Chennai, India"
     },
     "digital_mockup": {
@@ -898,7 +888,7 @@ INSERT INTO public.services (
     "SEO-Friendly Architecture",
     "Ongoing Maintenance & Support"
   ]'::jsonb,
-  '₹24,999', '/project', true, true, 1
+  '', '', true, true, 1
 ),
 (
   'mobile-app-development',
@@ -914,7 +904,7 @@ INSERT INTO public.services (
     "API Integration",
     "Push Notifications & Payments"
   ]'::jsonb,
-  '₹49,999', '/project', true, true, 2
+  '', '', true, true, 2
 ),
 (
   'ui-ux-design',
@@ -930,7 +920,7 @@ INSERT INTO public.services (
     "Mobile & Web Interfaces",
     "Brand Identity Design"
   ]'::jsonb,
-  '₹19,999', '/project', true, true, 3
+  '', '', true, true, 3
 ),
 (
   'ecommerce-solutions',
@@ -946,23 +936,7 @@ INSERT INTO public.services (
     "Product & Checkout UX",
     "Analytics & Growth Tools"
   ]'::jsonb,
-  '₹34,999', '/project', false, true, 4
-),
-(
-  'cloud-it-services',
-  'Cloud & IT Services',
-  'Reliable cloud solutions, hosting and maintenance for seamless performance.',
-  'Secure, flexible cloud infrastructure for modern businesses.',
-  'cloud',
-  '["AWS", "DevOps", "Support"]'::jsonb,
-  '[
-    "Cloud Setup & Migration (AWS / Azure / GCP)",
-    "DevOps & CI/CD",
-    "Backup & Disaster Recovery",
-    "Server Management",
-    "Cost Optimisation & Security"
-  ]'::jsonb,
-  '₹14,999', '/month', true, true, 5
+  '', '', false, true, 4
 ),
 (
   'digital-marketing',
@@ -978,7 +952,7 @@ INSERT INTO public.services (
     "Conversion Rate Optimization",
     "Analytics & Reporting"
   ]'::jsonb,
-  '₹14,999', '/month', true, false, 6
+  '', '', true, false, 6
 ),
 (
   'custom-software',
@@ -994,7 +968,7 @@ INSERT INTO public.services (
     "Role-Based Admin Portals",
     "Dedicated SLA & Support"
   ]'::jsonb,
-  '₹59,999', '/project', true, false, 7
+  '', '', true, false, 7
 );
 
 -- 5. PROCESS STEPS
@@ -1107,8 +1081,8 @@ INSERT INTO public.pricing_plans (
   badge_text, is_featured, bonus_note, footer_note, cta_label, quote_preset, icon_key, features, sort_order
 ) VALUES
 (
-  'website', 'STARTER', 'Perfect for startups & small businesses', '₹9,999', '/ onwards',
-  'One-time • Website Package', '', '', false, '', '', 'Choose Starter', 'Starter Plan (₹9,999)', 'monitor',
+  'website', 'STARTER', 'Perfect for startups & small businesses', '', '',
+  'One-time • Website Package', '', '', false, '', '', 'Choose Starter', 'Starter Plan', 'monitor',
   '[
     "Up to 8 Pages Website",
     "Mobile Responsive Design",
@@ -1120,10 +1094,10 @@ INSERT INTO public.pricing_plans (
   ]'::jsonb, 1
 ),
 (
-  'website', 'BUSINESS', 'Ideal for growing brands that want to stand out', '₹19,999', '/ onwards',
+  'website', 'BUSINESS', 'Ideal for growing brands that want to stand out', '', '',
   'One-time • Website Package', 'Best Value for Business Growth', 'MOST POPULAR', true,
   'Free 1-Year Domain & Hosting Assistance*', 'No hidden charges • GST invoice provided',
-  'Choose Business →', 'Business Plan (₹19,999)', 'briefcase',
+  'Choose Business →', 'Business Plan', 'briefcase',
   '[
     "Up to 20 Pages Website",
     "Custom UI/UX Design",
@@ -1137,8 +1111,8 @@ INSERT INTO public.pricing_plans (
   ]'::jsonb, 2
 ),
 (
-  'website', 'PREMIUM', 'For established brands & e-commerce', '₹39,999', '/ onwards',
-  'One-time • Website Package', '', '', false, '', '', 'Choose Premium', 'Premium Plan (₹39,999)', 'diamond',
+  'website', 'PREMIUM', 'For established brands & e-commerce', '', '',
+  'One-time • Website Package', '', '', false, '', '', 'Choose Premium', 'Premium Plan', 'diamond',
   '[
     "Unlimited Pages",
     "Fully Custom Design & Development",
@@ -1152,7 +1126,7 @@ INSERT INTO public.pricing_plans (
   ]'::jsonb, 3
 ),
 (
-  'app', 'STARTER', 'Perfect for startups & small businesses', '₹24,999', '/ onwards',
+  'app', 'STARTER', 'Perfect for startups & small businesses', '', '',
   'One-time • Mobile App Starter', '', '', false, '', '', 'Choose Starter', 'Mobile App Development', 'monitor',
   '[
     "Android or iOS MVP App",
@@ -1165,7 +1139,7 @@ INSERT INTO public.pricing_plans (
   ]'::jsonb, 1
 ),
 (
-  'app', 'BUSINESS', 'Ideal for growing brands that want to stand out', '₹49,999', '/ onwards',
+  'app', 'BUSINESS', 'Ideal for growing brands that want to stand out', '', '',
   'One-time • Cross-Platform App', 'Best Value for Business Growth', 'MOST POPULAR', true,
   'Free App Store & Play Store Publishing Assistance*', 'No hidden charges • GST invoice provided',
   'Choose Business →', 'Mobile App Development', 'briefcase',
@@ -1182,7 +1156,7 @@ INSERT INTO public.pricing_plans (
   ]'::jsonb, 2
 ),
 (
-  'app', 'PREMIUM', 'For established brands & e-commerce', '₹89,999', '/ onwards',
+  'app', 'PREMIUM', 'For established brands & e-commerce', '', '',
   'One-time • Enterprise App Suite', '', '', false, '', '', 'Choose Premium', 'Mobile App Development', 'diamond',
   '[
     "Full Custom iOS + Android Apps",
@@ -1267,29 +1241,20 @@ INSERT INTO public.core_values (title, description, icon_key, sort_order) VALUES
   ('Collaboration', 'Together, we achieve more — with clients and each other.', 'users', 4),
   ('Excellence', 'We strive for quality in every detail, every time.', 'shield', 5);
 
--- 12. MILESTONES
-INSERT INTO public.milestones (year, title, description, is_highlight, sort_order) VALUES
-  ('2018', 'The Beginning', 'Thirumani IT Solutions founded in Chennai with a team of 5.', false, 1),
-  ('2020', 'Expanding Horizons', 'Launched cloud & web services. Crossed 50+ projects.', false, 2),
-  ('2022', 'Growing Global', 'Opened delivery support for UAE & USA clients. Team grew to 40+.', false, 3),
-  ('2024', 'Recognition & Scale', '3+ projects delivered. Rated 4.8/5 by clients.', false, 4),
-  ('2025', 'Innovation Focus', 'Launched AI, data & cybersecurity practices.', false, 5),
-  ('2026', 'The Road Ahead', 'Expanding globally. Building smarter solutions for tomorrow.', true, 6);
+-- 12. MILESTONES (Removed — founded in 2026)
 
 -- 13. TEAM MEMBERS
 INSERT INTO public.team_members (name, role, photo_url, linkedin_url, sort_order) VALUES
-  ('Thirumani Vamsi', 'Founder & CEO', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 1),
+  ('Thirumani Sai Prasanth', 'Founder & CEO', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 1),
   ('Vepanjeri Keerthisree Reddy', 'Chief Technology Officer', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 2),
-  ('Thirumani Sai Prasanth', 'Head of Delivery', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 3),
-  ('Anitha Desai', 'Client Success Director', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 4);
+  ('Thirumani Vamsi', 'Head of Delivery', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 3);
 
 -- 14. FAQS
 INSERT INTO public.faqs (question, answer, sort_order) VALUES
-  ('How long does it take to get a response?', 'We typically respond to all inquiries within 24 business hours on working days. For urgent requirements, you can call us directly at +91 8885999948.', 1),
-  ('What services does Thirumani IT Solutions offer?', 'We offer custom Web Development, Mobile App Development (iOS/Android/Flutter), UI/UX Design, E-commerce platforms, Cloud & DevOps, Digital Marketing, and Custom Enterprise Software.', 2),
+  ('How long does it take to get a response?', 'We typically respond to all inquiries within 24 business hours on working days. For urgent requirements, you can call us directly at +91 88859 99948.', 1),
+  ('What services does Thirumani IT Solutions offer?', 'We offer custom Web Development, Mobile App Development (iOS/Android/Flutter), UI/UX Design, E-commerce platforms, Digital Marketing, and Custom Enterprise Software.', 2),
   ('Do you provide support after project delivery?', 'Yes! Every package includes 1 to 6 months of complimentary post-launch support, along with optional ongoing maintenance and SLA plans for continuous updates and security monitoring.', 3),
-  ('What is the estimated cost for my project?', 'Our website packages start from ₹9,999 and mobile app packages start from ₹24,999. Visit our Pricing page or send us your brief for an exact fixed-price proposal with zero hidden costs.', 4),
-  ('Do you work with clients outside Vijayawada?', 'Absolutely. We serve clients across Chennai, Hyderabad, Bengaluru, pan-India, as well as global businesses in the UAE, UK, and USA via dedicated remote collaboration.', 5);
+  ('Do you work with clients outside Vijayawada?', 'Absolutely. We serve clients across Vijayawada, Hyderabad, Chennai, Bengaluru, and pan-India via dedicated remote collaboration.', 4);
 
 -- 15. BRAND SWATCHES
 INSERT INTO public.brand_swatches (name, hex_code, usage_note, rgb_text, shades, is_gradient, sort_order) VALUES

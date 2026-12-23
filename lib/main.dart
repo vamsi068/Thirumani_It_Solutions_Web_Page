@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'models/site_models.dart';
 import 'pages/about_page.dart';
 import 'pages/blog_page.dart';
-import 'pages/brand_guide_page.dart';
 import 'pages/contact_page.dart';
 import 'pages/home_page.dart';
 import 'pages/portfolio_page.dart';
@@ -168,11 +166,6 @@ class _ThirumaniAppState extends State<ThirumaniApp> {
           bundle: bundle,
           onCtaAction: onCta,
           onOpenQuote: openQuote,
-        );
-      case '/brand-guide':
-        return BrandGuidePage(
-          bundle: bundle,
-          onNavigate: _navigate,
         );
       case '/':
       default:

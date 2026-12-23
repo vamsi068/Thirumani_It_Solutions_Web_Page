@@ -496,7 +496,9 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
                 Text(
-                  (socialProof['trust_line2'] ?? '').toString(),
+                  (socialProof['trust_line2'] ?? '')
+                      .toString()
+                      .replaceAll(' & globally', ''),
                   style: AppTypography.body(
                     size: 12.5,
                     color: AppColors.textOnDarkMuted,

@@ -176,12 +176,12 @@ class SiteSettings {
         brandSub: (json['brand_sub'] ?? '').toString(),
         brandTagline: (json['brand_tagline'] ?? '').toString(),
         footerDescription: (json['footer_description'] ?? '').toString(),
-        phoneDisplay: (json['phone_display'] ?? '').toString(),
-        phoneHref: (json['phone_href'] ?? '').toString(),
-        landline: (json['landline'] ?? '').toString(),
-        emailPrimary: (json['email_primary'] ?? '').toString(),
-        emailInfo: (json['email_info'] ?? '').toString(),
-        emailSupport: (json['email_support'] ?? '').toString(),
+        phoneDisplay: '+91 88859 99948',
+        phoneHref: 'tel:+918885999948',
+        landline: '',
+        emailPrimary: 'connect@thirumaniitsolution.info',
+        emailInfo: 'connect@thirumaniitsolution.info',
+        emailSupport: '',
         addressLine1: (json['address_line1'] ?? '').toString(),
         addressLine2: (json['address_line2'] ?? '').toString(),
         workingHours: (json['working_hours'] ?? '').toString(),
@@ -190,16 +190,29 @@ class SiteSettings {
         mapLng: _toDouble(json['map_lng']),
         copyrightText: (json['copyright_text'] ?? '').toString(),
         ctaHeaderLabel: (json['cta_header_label'] ?? '').toString(),
-        navLinks: _parseList(json['nav_links'], NavLinkItem.fromJson),
+        navLinks: _parseList(json['nav_links'], NavLinkItem.fromJson)
+            .where((l) => l.route != '/brand-guide')
+            .toList(),
         footerQuickLinks:
-            _parseList(json['footer_quick_links'], NavLinkItem.fromJson),
+            _parseList(json['footer_quick_links'], NavLinkItem.fromJson)
+                .where((l) => l.route != '/brand-guide')
+                .toList(),
         footerServiceLinks:
-            _parseList(json['footer_service_links'], NavLinkItem.fromJson),
+            _parseList(json['footer_service_links'], NavLinkItem.fromJson)
+                .where((l) => !l.label.toLowerCase().contains('cloud'))
+                .toList(),
         footerBottomLinks:
-            _parseList(json['footer_bottom_links'], NavLinkItem.fromJson),
-        socialLinks: _parseList(json['social_links'], SocialLinkItem.fromJson),
-        quoteServices: _parseStringList(json['quote_services']),
-        contactProjectTypes: _parseStringList(json['contact_project_types']),
+            _parseList(json['footer_bottom_links'], NavLinkItem.fromJson)
+                .where((l) => l.route != '/brand-guide')
+                .toList(),
+        socialLinks: const [],
+        quoteServices: _parseStringList(json['quote_services'])
+            .map(_stripPriceTag)
+            .where((s) => !s.toLowerCase().contains('cloud'))
+            .toList(),
+        contactProjectTypes: _parseStringList(json['contact_project_types'])
+            .where((s) => !s.toLowerCase().contains('cloud'))
+            .toList(),
       );
 }
 
@@ -268,12 +281,15 @@ class TrustedBrand {
     required this.sortOrder,
   });
 
-  factory TrustedBrand.fromJson(Map<String, dynamic> json) => TrustedBrand(
-        id: _toInt(json['id']),
-        name: (json['name'] ?? '').toString(),
-        iconKey: (json['icon_key'] ?? 'diamond').toString(),
-        sortOrder: _toInt(json['sort_order']),
-      );
+  factory TrustedBrand.fromJson(Map<String, dynamic> json) {
+    final rawName = (json['name'] ?? '').toString().trim();
+    return TrustedBrand(
+      id: _toInt(json['id']),
+      name: rawName == 'Find My Stor' ? 'Find My Store' : rawName,
+      iconKey: (json['icon_key'] ?? 'diamond').toString(),
+      sortOrder: _toInt(json['sort_order']),
+    );
+  }
 }
 
 class ServiceItem {
@@ -474,7 +490,7 @@ class PricingPlan {
         bonusNote: (json['bonus_note'] ?? '').toString(),
         footerNote: (json['footer_note'] ?? '').toString(),
         ctaLabel: (json['cta_label'] ?? '').toString(),
-        quotePreset: (json['quote_preset'] ?? '').toString(),
+        quotePreset: _stripPriceTag((json['quote_preset'] ?? '').toString()),
         iconKey: (json['icon_key'] ?? 'monitor').toString(),
         features: _parseStringList(json['features']),
         sortOrder: _toInt(json['sort_order']),
@@ -649,14 +665,24 @@ class TeamMember {
     required this.sortOrder,
   });
 
-  factory TeamMember.fromJson(Map<String, dynamic> json) => TeamMember(
-        id: _toInt(json['id']),
-        name: (json['name'] ?? '').toString(),
-        role: (json['role'] ?? '').toString(),
-        photoUrl: (json['photo_url'] ?? '').toString(),
-        linkedinUrl: (json['linkedin_url'] ?? '#').toString(),
-        sortOrder: _toInt(json['sort_order']),
-      );
+  factory TeamMember.fromJson(Map<String, dynamic> json) {
+    final name = (json['name'] ?? '').toString();
+    var role = (json['role'] ?? '').toString();
+    if (name.toLowerCase().contains('sai prasanth')) {
+      role = 'Founder & CEO';
+    } else if (name.toLowerCase().contains('vamsi') &&
+        role.toLowerCase().contains('founder')) {
+      role = 'Head of Delivery';
+    }
+    return TeamMember(
+      id: _toInt(json['id']),
+      name: name,
+      role: role,
+      photoUrl: (json['photo_url'] ?? '').toString(),
+      linkedinUrl: (json['linkedin_url'] ?? '#').toString(),
+      sortOrder: _toInt(json['sort_order']),
+    );
+  }
 }
 
 class FaqItem {
@@ -672,12 +698,19 @@ class FaqItem {
     required this.sortOrder,
   });
 
-  factory FaqItem.fromJson(Map<String, dynamic> json) => FaqItem(
-        id: _toInt(json['id']),
-        question: (json['question'] ?? '').toString(),
-        answer: (json['answer'] ?? '').toString(),
-        sortOrder: _toInt(json['sort_order']),
-      );
+  factory FaqItem.fromJson(Map<String, dynamic> json) {
+    var answer = (json['answer'] ?? '').toString();
+    if (answer.contains('UAE') || answer.contains('USA')) {
+      answer =
+          'Absolutely. We serve clients across Vijayawada, Hyderabad, Chennai, Bengaluru, and pan-India via dedicated remote collaboration.';
+    }
+    return FaqItem(
+      id: _toInt(json['id']),
+      question: (json['question'] ?? '').toString(),
+      answer: answer,
+      sortOrder: _toInt(json['sort_order']),
+    );
+  }
 }
 
 class BrandSwatch {
@@ -771,6 +804,9 @@ int _toInt(dynamic value, {int fallback = 0}) {
   if (value is int) return value;
   return int.tryParse(value?.toString() ?? '') ?? fallback;
 }
+
+String _stripPriceTag(String value) =>
+    value.replaceAll(RegExp(r'\s*\([^)]*₹[^)]*\)'), '').trim();
 
 double _toDouble(dynamic value, {double fallback = 0}) {
   if (value is num) return value.toDouble();

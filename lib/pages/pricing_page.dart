@@ -31,7 +31,6 @@ class _PricingPageState extends State<PricingPage> {
     if (page == null) return const SizedBox.shrink();
 
     final extra = page.extraData;
-    final promoText = (extra['promo_text'] ?? '').toString();
     final subNote = (extra['sub_note'] ?? '').toString();
     final trustStrip = _listOfMaps(extra['trust_strip']);
     final homeExtra = widget.bundle.page('home')?.extraData ?? const {};
@@ -98,26 +97,6 @@ class _PricingPageState extends State<PricingPage> {
                               ],
                             ),
                           ),
-                          if (promoText.isNotEmpty)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 11,
-                              ),
-                              decoration: BoxDecoration(
-                                gradient: AppColors.gradPromo,
-                                borderRadius: BorderRadius.circular(999),
-                                border: Border.all(color: AppColors.goldBorder),
-                              ),
-                              child: Text(
-                                promoText,
-                                style: AppTypography.body(
-                                  size: 13.5,
-                                  weight: FontWeight.w600,
-                                  color: AppColors.navy,
-                                ),
-                              ),
-                            ),
                         ],
                       ).animate(delay: 340.ms).fadeIn(duration: 500.ms),
                     ],
@@ -321,7 +300,7 @@ class _PricingPageState extends State<PricingPage> {
               ),
               const SizedBox(height: 20),
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 18),
+                padding: const EdgeInsets.symmetric(vertical: 14),
                 decoration: BoxDecoration(
                   border: Border.symmetric(
                     horizontal: BorderSide(
@@ -333,39 +312,15 @@ class _PricingPageState extends State<PricingPage> {
                 ),
                 child: Column(
                   children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: plan.price,
-                            style: AppTypography.display(
-                              size: 40,
-                              weight: FontWeight.w700,
-                              color:
-                                  featured ? AppColors.white : AppColors.navy,
-                            ),
-                          ),
-                          TextSpan(
-                            text: ' ${plan.priceUnit}',
-                            style: AppTypography.body(
-                              size: 13.5,
-                              weight: FontWeight.w500,
-                              color: featured
-                                  ? AppColors.goldLight
-                                  : AppColors.goldDark,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 4),
                     Text(
                       plan.submeta,
+                      textAlign: TextAlign.center,
                       style: AppTypography.body(
-                        size: 12.5,
+                        size: 13.5,
+                        weight: FontWeight.w600,
                         color: featured
-                            ? AppColors.textOnDarkMuted
-                            : AppColors.textMuted,
+                            ? AppColors.goldLight
+                            : AppColors.navy,
                       ),
                     ),
                     if (plan.valuePill.isNotEmpty) ...[

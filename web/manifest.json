@@ -1,11 +1,11 @@
 {
-    "name": "thirumani_it_solutions_web_page",
-    "short_name": "thirumani_it_solutions_web_page",
+    "name": "Thirumani IT Solutions",
+    "short_name": "Thirumani IT",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F1B3D",
+    "theme_color": "#0F1B3D",
+    "description": "Thirumani IT Solutions — Websites, Mobile Apps & Digital Excellence.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

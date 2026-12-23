@@ -31,7 +31,6 @@ class SiteController extends ChangeNotifier {
     '/pricing',
     '/blog',
     '/contact',
-    '/brand-guide',
   };
 
   Future<void> loadSiteData() async {

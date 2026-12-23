@@ -338,7 +338,7 @@ SiteBundle _sampleBundle() {
 }
 
 void main() {
-  testWidgets('All 8 pages open and render cleanly on Desktop without errors',
+  testWidgets('All 7 pages open and render cleanly on Desktop without errors',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1.0;
@@ -359,10 +359,10 @@ void main() {
       '/pricing',
       '/blog',
       '/contact',
-      '/brand-guide',
     ]) {
       controller.navigate(route);
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
       expect(
         tester.takeException(),
         isNull,
@@ -371,7 +371,7 @@ void main() {
     }
   });
 
-  testWidgets('All 8 pages open and render cleanly on Mobile without errors',
+  testWidgets('All 7 pages open and render cleanly on Mobile without errors',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -390,10 +390,10 @@ void main() {
       '/pricing',
       '/blog',
       '/contact',
-      '/brand-guide',
     ]) {
       controller.navigate(route);
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
       expect(
         tester.takeException(),
         isNull,

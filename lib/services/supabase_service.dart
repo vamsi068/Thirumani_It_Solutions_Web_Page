@@ -195,7 +195,10 @@ class SupabaseService {
       settings: settings,
       pages: pages,
       trustedBrands: results[2].map(TrustedBrand.fromJson).toList(),
-      services: results[3].map(ServiceItem.fromJson).toList(),
+      services: results[3]
+          .map(ServiceItem.fromJson)
+          .where((s) => s.slug != 'cloud-it-services')
+          .toList(),
       processSteps: results[4].map(ProcessStep.fromJson).toList(),
       portfolioProjects: results[5].map(PortfolioProject.fromJson).toList(),
       pricingPlans: results[6].map(PricingPlan.fromJson).toList(),
@@ -204,8 +207,14 @@ class SupabaseService {
       aboutMissions: results[9].map(AboutMission.fromJson).toList(),
       coreValues: results[10].map(CoreValue.fromJson).toList(),
       milestones: results[11].map(MilestoneItem.fromJson).toList(),
-      teamMembers: results[12].map(TeamMember.fromJson).toList(),
-      faqs: results[13].map(FaqItem.fromJson).toList(),
+      teamMembers: results[12]
+          .map(TeamMember.fromJson)
+          .where((m) => !m.name.toLowerCase().contains('anitha desai'))
+          .toList(),
+      faqs: results[13]
+          .map(FaqItem.fromJson)
+          .where((f) => !f.question.toLowerCase().contains('estimated cost'))
+          .toList(),
       brandSwatches: results[14].map(BrandSwatch.fromJson).toList(),
     );
   }

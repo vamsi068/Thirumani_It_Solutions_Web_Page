@@ -459,14 +459,16 @@ class _SharedFooter extends StatelessWidget {
                               color: AppColors.textOnDarkMuted,
                             ),
                           ),
-                          const SizedBox(height: 18),
-                          Wrap(
-                            spacing: 10,
-                            runSpacing: 10,
-                            children: settings.socialLinks
-                                .map((s) => _SocialCircleButton(social: s))
-                                .toList(),
-                          ),
+                          if (settings.socialLinks.isNotEmpty) ...[
+                            const SizedBox(height: 18),
+                            Wrap(
+                              spacing: 10,
+                              runSpacing: 10,
+                              children: settings.socialLinks
+                                  .map((s) => _SocialCircleButton(social: s))
+                                  .toList(),
+                            ),
+                          ],
                         ],
                       ),
                     ),

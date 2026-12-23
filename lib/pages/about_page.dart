@@ -27,7 +27,6 @@ class AboutPage extends StatelessWidget {
     final extra = page.extraData;
     final story = _map(extra['story']);
     final valuesHeader = _map(extra['values_header']);
-    final journeyHeader = _map(extra['journey_header']);
     final teamHeader = _map(extra['team_header']);
     final homeExtra = bundle.page('home')?.extraData ?? const {};
     final brandsLabel = (homeExtra['brands_label'] ?? 'TRUSTED BY INNOVATIVE BRANDS').toString();
@@ -251,108 +250,6 @@ class AboutPage extends StatelessWidget {
           ),
         ),
 
-        // 6. Journey / Milestones
-        Container(
-          color: AppColors.ivoryWarm,
-          padding: const EdgeInsets.symmetric(vertical: 56),
-          child: PageContainer(
-            child: Column(
-              children: [
-                EyebrowLabel(
-                  text: (journeyHeader['eyebrow'] ?? '').toString(),
-                  centered: true,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  (journeyHeader['title'] ?? '').toString(),
-                  textAlign: TextAlign.center,
-                  style: AppTypography.display(size: isMobile ? 30 : 40),
-                ),
-                const SizedBox(height: 10),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 560),
-                  child: Text(
-                    (journeyHeader['subtitle'] ?? '').toString(),
-                    textAlign: TextAlign.center,
-                    style: AppTypography.body(size: 15),
-                  ),
-                ),
-                const SizedBox(height: 36),
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final cols = constraints.maxWidth >= 1020
-                        ? 6
-                        : (constraints.maxWidth >= 600 ? 3 : 2);
-                    final w = (constraints.maxWidth - (cols - 1) * 16) / cols;
-                    return Wrap(
-                      spacing: 16,
-                      runSpacing: 28,
-                      children: bundle.milestones.map((m) {
-                        return SizedBox(
-                          width: w,
-                          child: Column(
-                            children: [
-                              Container(
-                                width: 64,
-                                height: 64,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: m.isHighlight ? null : AppColors.white,
-                                  gradient:
-                                      m.isHighlight ? AppColors.gradGold : null,
-                                  border: Border.all(
-                                    color: m.isHighlight
-                                        ? AppColors.goldDark
-                                        : AppColors.navy,
-                                    width: 2,
-                                  ),
-                                  boxShadow: m.isHighlight
-                                      ? AppColors.shadowGold
-                                      : AppColors.shadowSm,
-                                ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  m.year,
-                                  style: AppTypography.display(
-                                    size: 16,
-                                    weight: FontWeight.w700,
-                                    color: m.isHighlight
-                                        ? AppColors.white
-                                        : AppColors.navy,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              Text(
-                                m.title,
-                                textAlign: TextAlign.center,
-                                style: AppTypography.body(
-                                  size: 14,
-                                  weight: FontWeight.w700,
-                                  color: AppColors.navy,
-                                ),
-                              ),
-                              const SizedBox(height: 5),
-                              Text(
-                                m.description,
-                                textAlign: TextAlign.center,
-                                style: AppTypography.body(
-                                  size: 12.5,
-                                  color: AppColors.textMuted,
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      }).toList(),
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
-
         // 7. Leadership Team
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 56),
@@ -390,8 +287,9 @@ class AboutPage extends StatelessWidget {
                 const SizedBox(height: 32),
                 LayoutBuilder(
                   builder: (context, constraints) {
+                    final maxCols = bundle.teamMembers.length.clamp(1, 4);
                     final cols = constraints.maxWidth >= 960
-                        ? 4
+                        ? maxCols
                         : (constraints.maxWidth >= 560 ? 2 : 1);
                     final w = (constraints.maxWidth - (cols - 1) * 22) / cols;
                     return Wrap(
@@ -507,7 +405,10 @@ class AboutPage extends StatelessWidget {
         const SizedBox(height: 16),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 540),
-          child: Text(page.heroLead, style: AppTypography.body(size: 16)),
+          child: Text(
+            page.heroLead.replaceAll('Since 2018', 'Founded in 2026'),
+            style: AppTypography.body(size: 16),
+          ),
         ),
         const SizedBox(height: 24),
         Wrap(
@@ -592,7 +493,9 @@ class AboutPage extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    (extra['hero_badge_sub'] ?? '').toString(),
+                    (extra['hero_badge_sub'] ?? '')
+                        .toString()
+                        .replaceAll(', UAE & USA', ''),
                     textAlign: TextAlign.center,
                     style: AppTypography.body(
                       size: 11.5,
@@ -637,7 +540,9 @@ class AboutPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    (story['badge_title'] ?? '').toString(),
+                    (story['badge_title'] ?? '')
+                        .toString()
+                        .replaceAll('2018', '2026'),
                     style: AppTypography.display(
                       size: 20,
                       weight: FontWeight.w700,
@@ -646,7 +551,9 @@ class AboutPage extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    (story['badge_sub'] ?? '').toString(),
+                    (story['badge_sub'] ?? '')
+                        .toString()
+                        .replaceAll('Chennai', 'Vijayawada'),
                     style: AppTypography.body(
                       size: 12,
                       color: AppColors.textOnDarkMuted,
@@ -677,7 +584,10 @@ class AboutPage extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          (story['paragraph1'] ?? '').toString(),
+          (story['paragraph1'] ?? '')
+              .toString()
+              .replaceAll('2018', '2026')
+              .replaceAll('Chennai', 'Vijayawada'),
           style: AppTypography.body(size: 15),
         ),
         const SizedBox(height: 12),
@@ -714,7 +624,10 @@ class AboutPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    (story['founder_signature'] ?? '').toString(),
+                    (story['founder_signature'] ?? '').toString() ==
+                            'Thirumani Vamsi'
+                        ? 'Sai Prasanth'
+                        : (story['founder_signature'] ?? '').toString(),
                     style: AppTypography.script(size: 32),
                   ),
                   Text(

@@ -654,7 +654,9 @@ class _ContactPageState extends State<ContactPage> {
         _infoTile(
           Icons.phone_outlined,
           'Call Us',
-          '${settings.phoneDisplay}\n${settings.landline}',
+          settings.landline.isNotEmpty
+              ? '${settings.phoneDisplay}\n${settings.landline}'
+              : settings.phoneDisplay,
           boldFirstLine: true,
           onTap: () => launchExternalUri(settings.phoneHref),
         ),
@@ -662,9 +664,12 @@ class _ContactPageState extends State<ContactPage> {
         _infoTile(
           Icons.mail_outline_rounded,
           'Email Us',
-          '${settings.emailInfo}\n${settings.emailSupport}',
+          settings.emailSupport.isNotEmpty &&
+                  settings.emailSupport != settings.emailPrimary
+              ? '${settings.emailPrimary}\n${settings.emailSupport}'
+              : settings.emailPrimary,
           boldFirstLine: true,
-          onTap: () => launchExternalUri('mailto:${settings.emailInfo}'),
+          onTap: () => launchExternalUri('mailto:${settings.emailPrimary}'),
         ),
         const SizedBox(height: 18),
         _infoTile(
@@ -681,60 +686,66 @@ class _ContactPageState extends State<ContactPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                (extra['follow_title'] ?? '').toString(),
-                style: AppTypography.display(size: 22, color: AppColors.white),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                (extra['follow_subtitle'] ?? '').toString(),
-                style: AppTypography.body(
-                  size: 13.5,
-                  color: AppColors.textOnDarkMuted,
+              if (settings.socialLinks.isNotEmpty) ...[
+                Text(
+                  (extra['follow_title'] ?? '').toString(),
+                  style: AppTypography.display(size: 22, color: AppColors.white),
                 ),
-              ),
-              const SizedBox(height: 18),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: settings.socialLinks.map((s) {
-                  return MouseRegion(
-                    cursor: SystemMouseCursors.click,
-                    child: GestureDetector(
-                      onTap: () => launchExternalUri(s.url),
-                      child: Container(
-                        width: 34,
-                        height: 34,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.gold.withValues(alpha: 0.45),
+                const SizedBox(height: 6),
+                Text(
+                  (extra['follow_subtitle'] ?? '').toString(),
+                  style: AppTypography.body(
+                    size: 13.5,
+                    color: AppColors.textOnDarkMuted,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: settings.socialLinks.map((s) {
+                    return MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: GestureDetector(
+                        onTap: () => launchExternalUri(s.url),
+                        child: Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.gold.withValues(alpha: 0.45),
+                            ),
                           ),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          s.code,
-                          style: AppTypography.body(
-                            size: 12.5,
-                            weight: FontWeight.w700,
-                            color: AppColors.goldLight,
+                          alignment: Alignment.center,
+                          child: Text(
+                            s.code,
+                            style: AppTypography.body(
+                              size: 12.5,
+                              weight: FontWeight.w700,
+                              color: AppColors.goldLight,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  );
-                }).toList(),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                padding: const EdgeInsets.only(top: 14),
-                decoration: BoxDecoration(
-                  border: Border(
-                    top: BorderSide(
-                      color: AppColors.white.withValues(alpha: 0.14),
-                    ),
-                  ),
+                    );
+                  }).toList(),
                 ),
+                const SizedBox(height: 20),
+              ],
+              Container(
+                padding: EdgeInsets.only(
+                  top: settings.socialLinks.isNotEmpty ? 14 : 0,
+                ),
+                decoration: settings.socialLinks.isNotEmpty
+                    ? BoxDecoration(
+                        border: Border(
+                          top: BorderSide(
+                            color: AppColors.white.withValues(alpha: 0.14),
+                          ),
+                        ),
+                      )
+                    : null,
                 child: GoldLinkButton(
                   label: (extra['urgent_cta'] ?? '').toString(),
                   color: AppColors.goldLight,
