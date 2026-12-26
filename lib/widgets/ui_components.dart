@@ -1068,6 +1068,23 @@ class AppNetworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (url.startsWith('assets/')) {
+      return Image.asset(
+        url,
+        width: width,
+        height: height,
+        fit: fit,
+        alignment: alignment,
+        errorBuilder: (context, error, stack) => Container(
+          width: width,
+          height: height,
+          color: AppColors.navyMid,
+          alignment: Alignment.center,
+          child: const Icon(Icons.image_outlined, color: AppColors.goldLight),
+        ),
+      );
+    }
+
     if (!SecurityGuard.isSafeImageUrl(url)) {
       return Container(
         width: width,

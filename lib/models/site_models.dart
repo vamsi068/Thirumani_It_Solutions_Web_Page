@@ -412,29 +412,45 @@ class PortfolioProject {
     required this.sortOrder,
   });
 
-  factory PortfolioProject.fromJson(Map<String, dynamic> json) =>
-      PortfolioProject(
-        id: _toInt(json['id']),
-        title: (json['title'] ?? '').toString(),
-        subtitle: (json['subtitle'] ?? '').toString(),
-        description: (json['description'] ?? '').toString(),
-        caseStudyDetails: (json['case_study_details'] ?? '').toString(),
-        category: (json['category'] ?? '').toString(),
-        badgeLabel: (json['badge_label'] ?? '').toString(),
-        badgeGold: json['badge_gold'] == true,
-        imageUrl: (json['image_url'] ?? '').toString(),
-        kpiPrimaryValue: (json['kpi_primary_value'] ?? '').toString(),
-        kpiPrimaryLabel: (json['kpi_primary_label'] ?? '').toString(),
-        kpiSecondaryValue: (json['kpi_secondary_value'] ?? '').toString(),
-        kpiSecondaryLabel: (json['kpi_secondary_label'] ?? '').toString(),
-        kpiGoldHighlight: json['kpi_gold_highlight'] == true,
-        techStack: (json['tech_stack'] ?? '').toString(),
-        impactScore: _toInt(json['impact_score']),
-        isHomeFeatured: json['is_home_featured'] == true,
-        homeCategory: (json['home_category'] ?? '').toString(),
-        isExtra: json['is_extra'] == true,
-        sortOrder: _toInt(json['sort_order']),
-      );
+  factory PortfolioProject.fromJson(Map<String, dynamic> json) {
+    var title = (json['title'] ?? '').toString();
+    var subtitle = (json['subtitle'] ?? '').toString();
+    var description = (json['description'] ?? '').toString();
+    var imageUrl = (json['image_url'] ?? '').toString();
+    var techStack = (json['tech_stack'] ?? '').toString();
+    if (title.toLowerCase().contains('lumière') ||
+        title.toLowerCase().contains('lumiere') ||
+        title.toLowerCase().contains('tabemashou')) {
+      title = 'Sri Tabemashou';
+      subtitle = 'Fine Dining Website & Reservations';
+      description =
+          'Luxury Japanese, Thai & Indo-Chinese dining website with private salon bookings, curated menus and table reservations.';
+      imageUrl = 'assets/images/sri_tabemashou.jpg';
+      techStack = 'Website • UI/UX • Reservations';
+    }
+    return PortfolioProject(
+      id: _toInt(json['id']),
+      title: title,
+      subtitle: subtitle,
+      description: description,
+      caseStudyDetails: (json['case_study_details'] ?? '').toString(),
+      category: (json['category'] ?? '').toString(),
+      badgeLabel: (json['badge_label'] ?? '').toString(),
+      badgeGold: json['badge_gold'] == true,
+      imageUrl: imageUrl,
+      kpiPrimaryValue: (json['kpi_primary_value'] ?? '').toString(),
+      kpiPrimaryLabel: (json['kpi_primary_label'] ?? '').toString(),
+      kpiSecondaryValue: (json['kpi_secondary_value'] ?? '').toString(),
+      kpiSecondaryLabel: (json['kpi_secondary_label'] ?? '').toString(),
+      kpiGoldHighlight: json['kpi_gold_highlight'] == true,
+      techStack: techStack,
+      impactScore: _toInt(json['impact_score']),
+      isHomeFeatured: json['is_home_featured'] == true,
+      homeCategory: (json['home_category'] ?? '').toString(),
+      isExtra: json['is_extra'] == true,
+      sortOrder: _toInt(json['sort_order']),
+    );
+  }
 }
 
 class PricingPlan {
@@ -666,8 +682,11 @@ class TeamMember {
   });
 
   factory TeamMember.fromJson(Map<String, dynamic> json) {
-    final name = (json['name'] ?? '').toString();
+    var name = (json['name'] ?? '').toString();
     var role = (json['role'] ?? '').toString();
+    if (name.toLowerCase().contains('keerthisree')) {
+      name = 'Vepanjeri Keerthi';
+    }
     if (name.toLowerCase().contains('sai prasanth')) {
       role = 'Founder & CEO';
     } else if (name.toLowerCase().contains('vamsi') &&

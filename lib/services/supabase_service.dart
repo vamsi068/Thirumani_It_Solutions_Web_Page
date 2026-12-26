@@ -15,14 +15,6 @@ class SupabaseApiException implements Exception {
   @override
   String toString() => message;
 }
-
-/// Hardened REST client talking directly to Supabase PostgREST.
-/// Enforces:
-/// - Strict table allowlists for read and write operations
-/// - HTTPS-only pinned Supabase host validation
-/// - Request timeouts (12s) to prevent hung connections
-/// - Client-side input sanitization & XSS blocking before submission
-/// - Sanitized user-facing error messages (never exposes raw DB internals)
 class SupabaseService {
   final http.Client _client;
 
@@ -207,10 +199,12 @@ class SupabaseService {
       aboutMissions: results[9].map(AboutMission.fromJson).toList(),
       coreValues: results[10].map(CoreValue.fromJson).toList(),
       milestones: results[11].map(MilestoneItem.fromJson).toList(),
-      teamMembers: results[12]
-          .map(TeamMember.fromJson)
-          .where((m) => !m.name.toLowerCase().contains('anitha desai'))
-          .toList(),
+      teamMembers: (results[12]
+              .map(TeamMember.fromJson)
+              .where((m) => !m.name.toLowerCase().contains('anitha desai'))
+              .toList()
+            ..sort((a, b) => _teamMemberPriority(a)
+                .compareTo(_teamMemberPriority(b)))),
       faqs: results[13]
           .map(FaqItem.fromJson)
           .where((f) => !f.question.toLowerCase().contains('estimated cost'))
@@ -299,4 +293,12 @@ class SupabaseService {
       'email': cleanEmail,
     });
   }
+}
+
+int _teamMemberPriority(TeamMember member) {
+  final name = member.name.toLowerCase();
+  if (name.contains('sai prasanth')) return 1;
+  if (name.contains('keerthi')) return 2;
+  if (name.contains('vamsi')) return 3;
+  return 100 + member.sortOrder;
 }

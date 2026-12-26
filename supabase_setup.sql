@@ -1045,14 +1045,14 @@ INSERT INTO public.portfolio_projects (
   'Vue.js • Maps API • PostgreSQL', 45, false, 'webapp', false, 6
 ),
 (
-  'Lumière Hotels',
-  'Website Design & Development',
-  'Direct booking engine with virtual suite walkthroughs and dynamic seasonal rates.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and cloud launch — delivering a resilient product tailored for measurable growth.',
-  'ecommerce', 'ECOMMERCE', false,
-  'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=700&q=80',
-  '+140%', 'Direct Bookings', '4.9/5', 'Guest UX Score', false,
-  'Next.js • Booking Engine', 140, true, 'websites', true, 7
+  'Sri Tabemashou',
+  'Fine Dining Website & Reservations',
+  'Luxury Japanese, Thai & Indo-Chinese dining website with private salon bookings, curated menus and table reservations.',
+  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and launch — delivering a resilient product tailored for measurable growth.',
+  'ecommerce', 'WEBSITE', false,
+  'assets/images/sri_tabemashou.jpg',
+  '+140%', 'Table Bookings', '4.9/5', 'Guest UX Score', false,
+  'Website • UI/UX • Reservations', 140, true, 'websites', true, 7
 ),
 (
   'FreshBite',
@@ -1246,7 +1246,7 @@ INSERT INTO public.core_values (title, description, icon_key, sort_order) VALUES
 -- 13. TEAM MEMBERS
 INSERT INTO public.team_members (name, role, photo_url, linkedin_url, sort_order) VALUES
   ('Thirumani Sai Prasanth', 'Founder & CEO', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 1),
-  ('Vepanjeri Keerthisree Reddy', 'Chief Technology Officer', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 2),
+  ('Vepanjeri Keerthi', 'Chief Technology Officer', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 2),
   ('Thirumani Vamsi', 'Head of Delivery', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 3);
 
 -- 14. FAQS
