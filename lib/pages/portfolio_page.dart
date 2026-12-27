@@ -129,120 +129,141 @@ class _PortfolioPageState extends State<PortfolioPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Wrap(
-                  spacing: 16,
-                  runSpacing: 14,
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: filters.map((f) {
-                        final key = (f['key'] ?? 'all').toString();
-                        final label = (f['label'] ?? '').toString();
-                        return PillFilterButton(
-                          label: label,
-                          active: _activeCategory == key,
-                          onTap: () => setState(() => _activeCategory = key),
-                        );
-                      }).toList(),
-                    ),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: 240,
-                          child: TextField(
-                            onChanged: (v) => setState(() => _searchQuery = v),
-                            decoration: InputDecoration(
-                              hintText: 'Search projects...',
-                              prefixIcon: const Icon(
-                                Icons.search_rounded,
-                                size: 18,
-                                color: AppColors.textMuted,
-                              ),
-                              isDense: true,
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 10,
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(999),
-                                borderSide: const BorderSide(
-                                  color: AppColors.ivoryBorder,
+                if (widget.bundle.portfolioProjects.length > 1) ...[
+                  Wrap(
+                    spacing: 16,
+                    runSpacing: 14,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: filters.map((f) {
+                          final key = (f['key'] ?? 'all').toString();
+                          final label = (f['label'] ?? '').toString();
+                          return PillFilterButton(
+                            label: label,
+                            active: _activeCategory == key,
+                            onTap: () => setState(() => _activeCategory = key),
+                          );
+                        }).toList(),
+                      ),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: 240,
+                            child: TextField(
+                              onChanged: (v) =>
+                                  setState(() => _searchQuery = v),
+                              decoration: InputDecoration(
+                                hintText: 'Search projects...',
+                                prefixIcon: const Icon(
+                                  Icons.search_rounded,
+                                  size: 18,
+                                  color: AppColors.textMuted,
                                 ),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(999),
-                                borderSide: const BorderSide(
-                                  color: AppColors.ivoryBorder,
+                                isDense: true,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 10,
                                 ),
-                              ),
-                              fillColor: AppColors.white,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          width: 230,
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
-                            borderRadius: BorderRadius.circular(999),
-                            border: Border.all(color: AppColors.ivoryBorder),
-                          ),
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<String>(
-                              value: _sortBy,
-                              isExpanded: true,
-                              style: AppTypography.body(
-                                size: 13.5,
-                                color: AppColors.navy,
-                              ),
-                              items: const [
-                                DropdownMenuItem(
-                                  value: 'latest',
-                                  child: Text(
-                                    'Sort by: Latest',
-                                    overflow: TextOverflow.ellipsis,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(999),
+                                  borderSide: const BorderSide(
+                                    color: AppColors.ivoryBorder,
                                   ),
                                 ),
-                                DropdownMenuItem(
-                                  value: 'impact',
-                                  child: Text(
-                                    'Sort by: Highest Impact',
-                                    overflow: TextOverflow.ellipsis,
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(999),
+                                  borderSide: const BorderSide(
+                                    color: AppColors.ivoryBorder,
                                   ),
                                 ),
-                              ],
-                              onChanged: (val) {
-                                if (val != null) {
-                                  setState(() => _sortBy = val);
-                                }
-                              },
+                                fillColor: AppColors.white,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                          Container(
+                            width: 230,
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            decoration: BoxDecoration(
+                              color: AppColors.white,
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(color: AppColors.ivoryBorder),
+                            ),
+                            child: DropdownButtonHideUnderline(
+                              child: DropdownButton<String>(
+                                value: _sortBy,
+                                isExpanded: true,
+                                style: AppTypography.body(
+                                  size: 13.5,
+                                  color: AppColors.navy,
+                                ),
+                                items: const [
+                                  DropdownMenuItem(
+                                    value: 'latest',
+                                    child: Text(
+                                      'Sort by: Latest',
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'impact',
+                                    child: Text(
+                                      'Sort by: Highest Impact',
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                                onChanged: (val) {
+                                  if (val != null) {
+                                    setState(() => _sortBy = val);
+                                  }
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      'Showing ${filtered.length} of ${widget.bundle.portfolioProjects.length} case studies',
+                      style: AppTypography.body(
+                        size: 12.5,
+                        color: AppColors.textMuted,
+                      ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Text(
-                    'Showing ${filtered.length} of ${widget.bundle.portfolioProjects.length} case studies',
+                  ),
+                  const SizedBox(height: 18),
+                ] else ...[
+                  const EyebrowLabel(text: 'FEATURED PROJECT'),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Tap on our featured project below to explore full website and restaurant details.',
                     style: AppTypography.body(
-                      size: 12.5,
+                      size: 14.5,
                       color: AppColors.textMuted,
                     ),
                   ),
-                ),
-                const SizedBox(height: 18),
+                  const SizedBox(height: 24),
+                ],
                 LayoutBuilder(
                   builder: (context, constraints) {
+                    if (filtered.length == 1) {
+                      return _featuredProjectCard(
+                        context,
+                        filtered.first,
+                        constraints.maxWidth >= 820,
+                      );
+                    }
                     final cols = constraints.maxWidth >= 980
                         ? 3
                         : (constraints.maxWidth >= 620 ? 2 : 1);
@@ -349,166 +370,127 @@ class _PortfolioPageState extends State<PortfolioPage> {
     );
   }
 
-  Widget _caseStudyCard(BuildContext context, PortfolioProject project) {
-    return HoverCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: 205,
-            width: double.infinity,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                AppNetworkImage(url: project.imageUrl),
-                Positioned(
-                  top: 14,
-                  left: 14,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: project.badgeGold ? null : AppColors.navy,
-                      gradient: project.badgeGold ? AppColors.gradGold : null,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      project.badgeLabel,
-                      style: AppTypography.body(
-                        size: 11,
-                        weight: FontWeight.w700,
-                        color: project.badgeGold
-                            ? AppColors.navyDeep
-                            : AppColors.white,
-                        letterSpacing: 1.0,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+  Widget _featuredProjectCard(
+    BuildContext context,
+    PortfolioProject project,
+    bool isWide,
+  ) {
+    final imageSection = Stack(
+      fit: StackFit.expand,
+      children: [
+        AppNetworkImage(url: project.imageUrl),
+        Positioned(
+          top: 16,
+          left: 16,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: project.badgeGold ? null : AppColors.navy,
+              gradient: project.badgeGold ? AppColors.gradGold : null,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              project.badgeLabel,
+              style: AppTypography.body(
+                size: 11,
+                weight: FontWeight.w700,
+                color: project.badgeGold
+                    ? AppColors.navyDeep
+                    : AppColors.white,
+                letterSpacing: 1.0,
+              ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        ),
+      ],
+    );
+
+    final detailsSection = Padding(
+      padding: EdgeInsets.all(isWide ? 32 : 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            project.title,
+            style: AppTypography.display(size: 30, weight: FontWeight.w600),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            project.subtitle,
+            style: AppTypography.body(
+              size: 14,
+              weight: FontWeight.w600,
+              color: AppColors.goldDark,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            project.description,
+            style: AppTypography.body(size: 14.5, height: 1.65),
+          ),
+          const SizedBox(height: 20),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: project.kpiGoldHighlight ? null : AppColors.ivoryWarm,
+              gradient: project.kpiGoldHighlight ? AppColors.gradPromo : null,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: project.kpiGoldHighlight
+                    ? AppColors.goldBorder
+                    : AppColors.ivoryBorder,
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  project.title,
-                  style: AppTypography.display(size: 22, weight: FontWeight.w600),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  project.subtitle,
-                  style: AppTypography.body(
-                    size: 13,
-                    weight: FontWeight.w600,
-                    color: AppColors.goldDark,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  project.description,
-                  style: AppTypography.body(size: 13.5),
-                ),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color:
-                        project.kpiGoldHighlight ? null : AppColors.ivoryWarm,
-                    gradient:
-                        project.kpiGoldHighlight ? AppColors.gradPromo : null,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: project.kpiGoldHighlight
-                          ? AppColors.goldBorder
-                          : AppColors.ivoryBorder,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              project.kpiPrimaryValue,
-                              style: AppTypography.display(
-                                size: 22,
-                                weight: FontWeight.w700,
-                                height: 1.05,
-                              ),
-                            ),
-                            Text(
-                              project.kpiPrimaryLabel,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTypography.body(
-                                size: 11.5,
-                                color: AppColors.textMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              project.kpiSecondaryValue,
-                              style: AppTypography.body(
-                                size: 15,
-                                weight: FontWeight.w700,
-                                color: AppColors.navy,
-                                height: 1.15,
-                              ),
-                            ),
-                            Text(
-                              project.kpiSecondaryLabel,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTypography.body(
-                                size: 11.5,
-                                color: AppColors.textMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Container(
-                  padding: const EdgeInsets.only(top: 12),
-                  decoration: const BoxDecoration(
-                    border: Border(top: BorderSide(color: AppColors.ivoryBorder)),
-                  ),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        project.techStack,
+                        project.kpiPrimaryValue,
+                        style: AppTypography.display(
+                          size: 22,
+                          weight: FontWeight.w700,
+                          height: 1.1,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        project.kpiPrimaryLabel,
+                        overflow: TextOverflow.ellipsis,
                         style: AppTypography.body(
                           size: 12,
                           color: AppColors.textMuted,
                         ),
                       ),
-                      GoldLinkButton(
-                        label: 'View Case Study →',
-                        fontSize: 13,
-                        onTap: () => _openCaseStudyModal(context, project),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        project.kpiSecondaryValue,
+                        style: AppTypography.body(
+                          size: 16,
+                          weight: FontWeight.w700,
+                          color: AppColors.navy,
+                          height: 1.15,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        project.kpiSecondaryLabel,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.body(
+                          size: 12,
+                          color: AppColors.textMuted,
+                        ),
                       ),
                     ],
                   ),
@@ -516,7 +498,260 @@ class _PortfolioPageState extends State<PortfolioPage> {
               ],
             ),
           ),
+          const SizedBox(height: 20),
+          Text(
+            project.techStack,
+            style: AppTypography.body(
+              size: 12.5,
+              weight: FontWeight.w500,
+              color: AppColors.textMuted,
+            ),
+          ),
+          const SizedBox(height: 18),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              LuxuryButton(
+                label: 'View Project Details →',
+                variant: LuxuryButtonVariant.primary,
+                compact: true,
+                onPressed: () => _openCaseStudyModal(context, project),
+              ),
+              if (project.liveUrl.isNotEmpty)
+                LuxuryButton(
+                  label: 'Visit Live Website ↗',
+                  variant: LuxuryButtonVariant.gold,
+                  compact: true,
+                  onPressed: () => launchExternalUri(project.liveUrl),
+                ),
+            ],
+          ),
         ],
+      ),
+    );
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: () => _openCaseStudyModal(context, project),
+        child: HoverCard(
+          padding: EdgeInsets.zero,
+          child: isWide
+              ? IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        flex: 11,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 360),
+                          child: imageSection,
+                        ),
+                      ),
+                      Expanded(flex: 10, child: detailsSection),
+                    ],
+                  ),
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 230,
+                      width: double.infinity,
+                      child: imageSection,
+                    ),
+                    detailsSection,
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
+  Widget _caseStudyCard(BuildContext context, PortfolioProject project) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: () => _openCaseStudyModal(context, project),
+        child: HoverCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 205,
+                width: double.infinity,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    AppNetworkImage(url: project.imageUrl),
+                    Positioned(
+                      top: 14,
+                      left: 14,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: project.badgeGold ? null : AppColors.navy,
+                          gradient:
+                              project.badgeGold ? AppColors.gradGold : null,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          project.badgeLabel,
+                          style: AppTypography.body(
+                            size: 11,
+                            weight: FontWeight.w700,
+                            color: project.badgeGold
+                                ? AppColors.navyDeep
+                                : AppColors.white,
+                            letterSpacing: 1.0,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      project.title,
+                      style: AppTypography.display(
+                        size: 22,
+                        weight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      project.subtitle,
+                      style: AppTypography.body(
+                        size: 13,
+                        weight: FontWeight.w600,
+                        color: AppColors.goldDark,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      project.description,
+                      style: AppTypography.body(size: 13.5),
+                    ),
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: project.kpiGoldHighlight
+                            ? null
+                            : AppColors.ivoryWarm,
+                        gradient: project.kpiGoldHighlight
+                            ? AppColors.gradPromo
+                            : null,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: project.kpiGoldHighlight
+                              ? AppColors.goldBorder
+                              : AppColors.ivoryBorder,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  project.kpiPrimaryValue,
+                                  style: AppTypography.display(
+                                    size: 22,
+                                    weight: FontWeight.w700,
+                                    height: 1.05,
+                                  ),
+                                ),
+                                Text(
+                                  project.kpiPrimaryLabel,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.body(
+                                    size: 11.5,
+                                    color: AppColors.textMuted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  project.kpiSecondaryValue,
+                                  style: AppTypography.body(
+                                    size: 15,
+                                    weight: FontWeight.w700,
+                                    color: AppColors.navy,
+                                    height: 1.15,
+                                  ),
+                                ),
+                                Text(
+                                  project.kpiSecondaryLabel,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.body(
+                                    size: 11.5,
+                                    color: AppColors.textMuted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Container(
+                      padding: const EdgeInsets.only(top: 12),
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          top: BorderSide(color: AppColors.ivoryBorder),
+                        ),
+                      ),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            project.techStack,
+                            style: AppTypography.body(
+                              size: 12,
+                              color: AppColors.textMuted,
+                            ),
+                          ),
+                          GoldLinkButton(
+                            label: 'View Details →',
+                            fontSize: 13,
+                            onTap: () => _openCaseStudyModal(context, project),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -524,7 +759,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
   void _openCaseStudyModal(BuildContext context, PortfolioProject project) {
     showInfoModal(
       context,
-      eyebrow: 'CASE STUDY OVERVIEW',
+      eyebrow: 'FEATURED PROJECT',
       title: project.title,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -537,8 +772,49 @@ class _PortfolioPageState extends State<PortfolioPage> {
               color: AppColors.goldDark,
             ),
           ),
-          const SizedBox(height: 10),
-          Text(project.description, style: AppTypography.body(size: 14.5)),
+          if (project.imageUrl.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: SizedBox(
+                height: 210,
+                width: double.infinity,
+                child: AppNetworkImage(url: project.imageUrl),
+              ),
+            ),
+          ],
+          if (project.restaurantDetails.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            Text(
+              'About the Restaurant',
+              style: AppTypography.display(size: 18, weight: FontWeight.w600),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              project.restaurantDetails,
+              style: AppTypography.body(size: 14, height: 1.6),
+            ),
+          ],
+          if (project.websiteHighlights.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(
+              'About the Website',
+              style: AppTypography.display(size: 18, weight: FontWeight.w600),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              project.websiteHighlights,
+              style: AppTypography.body(size: 14, height: 1.6),
+            ),
+          ] else ...[
+            const SizedBox(height: 14),
+            Text(project.description, style: AppTypography.body(size: 14.5)),
+            const SizedBox(height: 12),
+            Text(
+              project.caseStudyDetails,
+              style: AppTypography.body(size: 14, color: AppColors.textMuted),
+            ),
+          ],
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(14),
@@ -550,60 +826,74 @@ class _PortfolioPageState extends State<PortfolioPage> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      project.kpiPrimaryValue,
-                      style: AppTypography.display(
-                        size: 24,
-                        weight: FontWeight.w700,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        project.kpiPrimaryValue,
+                        style: AppTypography.display(
+                          size: 20,
+                          weight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                    Text(
-                      'Measured Business Impact',
-                      style: AppTypography.body(
-                        size: 12,
-                        color: AppColors.textMuted,
+                      Text(
+                        project.kpiPrimaryLabel,
+                        style: AppTypography.body(
+                          size: 12,
+                          color: AppColors.textMuted,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      project.techStack,
-                      style: AppTypography.body(
-                        size: 13,
-                        weight: FontWeight.w700,
-                        color: AppColors.navy,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        project.techStack,
+                        textAlign: TextAlign.end,
+                        style: AppTypography.body(
+                          size: 13,
+                          weight: FontWeight.w700,
+                          color: AppColors.navy,
+                        ),
                       ),
-                    ),
-                    Text(
-                      'Technology Stack',
-                      style: AppTypography.body(
-                        size: 12,
-                        color: AppColors.textMuted,
+                      Text(
+                        'Technology Stack',
+                        style: AppTypography.body(
+                          size: 12,
+                          color: AppColors.textMuted,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          Text(
-            project.caseStudyDetails,
-            style: AppTypography.body(size: 14, color: AppColors.textMuted),
-          ),
           const SizedBox(height: 22),
-          LuxuryButton(
-            label: 'Build Something Similar →',
-            onPressed: () {
-              Navigator.of(context).pop();
-              widget.onNavigate('/contact');
-            },
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              if (project.liveUrl.isNotEmpty)
+                LuxuryButton(
+                  label: 'Visit Live Website ↗',
+                  variant: LuxuryButtonVariant.gold,
+                  onPressed: () => launchExternalUri(project.liveUrl),
+                ),
+              LuxuryButton(
+                label: 'Build Something Similar →',
+                variant: LuxuryButtonVariant.primary,
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  widget.onNavigate('/contact');
+                },
+              ),
+            ],
           ),
         ],
       ),

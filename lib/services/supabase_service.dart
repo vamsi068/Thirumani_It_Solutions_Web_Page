@@ -192,7 +192,15 @@ class SupabaseService {
           .where((s) => s.slug != 'cloud-it-services')
           .toList(),
       processSteps: results[4].map(ProcessStep.fromJson).toList(),
-      portfolioProjects: results[5].map(PortfolioProject.fromJson).toList(),
+      portfolioProjects: (() {
+        final matched = results[5]
+            .where(PortfolioProject.isSriTabemashouRow)
+            .map(PortfolioProject.fromJson)
+            .toList();
+        return matched.isNotEmpty
+            ? [matched.first]
+            : [PortfolioProject.sriTabemashou()];
+      })(),
       pricingPlans: results[6].map(PricingPlan.fromJson).toList(),
       blogPosts: results[7].map(BlogPost.fromJson).toList(),
       testimonials: results[8].map(TestimonialItem.fromJson).toList(),

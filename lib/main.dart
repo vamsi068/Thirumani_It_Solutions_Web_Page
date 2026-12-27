@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/semantics.dart' show SemanticsBinding;
 import 'package:material_ui/material_ui.dart';
 import 'models/site_models.dart';
 import 'pages/about_page.dart';
@@ -17,6 +19,9 @@ import 'widgets/ui_components.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const ThirumaniApp());
+  if (kIsWeb) {
+    SemanticsBinding.instance.ensureSemantics();
+  }
 }
 
 class ThirumaniApp extends StatefulWidget {

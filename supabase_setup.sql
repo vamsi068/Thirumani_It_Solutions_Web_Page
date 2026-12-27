@@ -985,94 +985,14 @@ INSERT INTO public.portfolio_projects (
   kpi_gold_highlight, tech_stack, impact_score, is_home_featured, home_category, is_extra, sort_order
 ) VALUES
 (
-  'Velvet & Co.',
-  'Luxury Fashion Ecommerce',
-  'A premium D2C fashion platform with immersive design, personalisation and one-click checkout.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and cloud launch — delivering a resilient product tailored for measurable growth.',
-  'ecommerce', 'ECOMMERCE', false,
-  'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80',
-  '+180%', 'SALES', '2.4x', 'Conversion Rate', true,
-  'Shopify Plus • UI/UX • Branding', 180, false, 'ecommerce', false, 1
-),
-(
-  'FinEdge Dashboard',
-  'Finance Management Suite',
-  'A real-time SaaS analytics platform for portfolio tracking, reporting and collaboration.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and cloud launch — delivering a resilient product tailored for measurable growth.',
-  'webapp', 'WEB APP', true,
-  'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80',
-  '+65%', 'User Engagement', '40%', 'Faster Workflows', false,
-  'React • Node.js • AWS', 65, true, 'uiux', false, 2
-),
-(
-  'Casa Living',
-  'Home & Lifestyle Store',
-  'Elegant online store with AR preview, smart filtering and seamless payments.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and cloud launch — delivering a resilient product tailored for measurable growth.',
-  'ecommerce', 'ECOMMERCE', false,
-  'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80',
-  '+120%', 'Online Revenue', '3.1x', 'Avg. Order Value', false,
-  'Next.js • Stripe • Motion', 120, false, 'ecommerce', false, 3
-),
-(
-  'MediCare Plus',
-  'Healthcare Management App',
-  'End-to-end patient portal, teleconsultation and appointment system.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and cloud launch — delivering a resilient product tailored for measurable growth.',
-  'webapp', 'WEB APP', false,
-  'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80',
-  '+50%', 'Patient Bookings', '10K+', 'Monthly Users', false,
-  'React • .NET • Twilio', 50, false, 'webapp', false, 4
-),
-(
-  'GlowKart',
-  'Beauty & Skincare Ecommerce',
-  'High-converting beauty store with subscriptions, loyalty and AI recommendations.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and cloud launch — delivering a resilient product tailored for measurable growth.',
-  'ecommerce', 'ECOMMERCE', false,
-  'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80',
-  '+180%', 'SALES', '68%', 'Repeat Purchases', true,
-  'WooCommerce • AI • Razorpay', 180, false, 'ecommerce', false, 5
-),
-(
-  'LogiTrack Pro',
-  'Logistics & Fleet Platform',
-  'Live tracking, route optimisation and warehouse management in one cloud suite.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and cloud launch — delivering a resilient product tailored for measurable growth.',
-  'webapp', 'WEB APP', false,
-  'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80',
-  '+45%', 'Operational Efficiency', '30%', 'Cost Reduction', false,
-  'Vue.js • Maps API • PostgreSQL', 45, false, 'webapp', false, 6
-),
-(
   'Sri Tabemashou',
-  'Fine Dining Website & Reservations',
-  'Luxury Japanese, Thai & Indo-Chinese dining website with private salon bookings, curated menus and table reservations.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and launch — delivering a resilient product tailored for measurable growth.',
-  'ecommerce', 'WEBSITE', false,
+  'Japanese • Thai • Indo-Chinese Fine Dining Website',
+  'A bespoke luxury dining website crafted for Sri Tabemashou in Vijayawada — featuring curated pan-Asian menus, private salon bookings, gallery showcase, and seamless table reservations.',
+  'Designed and engineered by Thirumani IT Solutions to bring Sri Tabemashou’s fine dining hospitality online with fast load speeds, luxury typography, mobile-first responsiveness, and seamless reservation enquiries.',
+  'website', 'RESTAURANT WEBSITE', true,
   'assets/images/sri_tabemashou.jpg',
-  '+140%', 'Table Bookings', '4.9/5', 'Guest UX Score', false,
-  'Website • UI/UX • Reservations', 140, true, 'websites', true, 7
-),
-(
-  'FreshBite',
-  'Mobile App Development',
-  'Real-time kitchen dispatch, nutrition tracking and subscription management suite.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and cloud launch — delivering a resilient product tailored for measurable growth.',
-  'webapp', 'WEB APP', true,
-  'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80',
-  '+95%', 'Active Subscribers', '22 min', 'Avg. Delivery', false,
-  'Flutter • Node.js • Redis', 95, true, 'mobile', true, 8
-),
-(
-  'UrbanNest Realty',
-  'E-Commerce Website',
-  'Interactive map search, EMI calculators and verified developer listings.',
-  'Our team handled discovery, UX wireframing, full-stack architecture, QA automation, and cloud launch — delivering a resilient product tailored for measurable growth.',
-  'ecommerce', 'ECOMMERCE', false,
-  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80',
-  '+110%', 'Qualified Leads', '3.4x', 'Tour Requests', false,
-  'React • 3D Tours • CRM', 110, true, 'ecommerce', true, 9
+  '3 Cuisines', 'Japanese • Thai • Indo-Chinese', '6 Pages', 'Menus, Gallery & Private Dining', true,
+  'Flutter Web • Supabase • UI/UX', 140, true, 'websites', false, 1
 );
 
 -- 7. PRICING PLANS (Website + Mobile App)

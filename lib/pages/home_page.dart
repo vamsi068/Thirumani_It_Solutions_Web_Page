@@ -283,19 +283,20 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ],
                 ),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: _listOfMaps(portfolioSection['tabs']).map((tab) {
-                    final key = (tab['key'] ?? 'all').toString();
-                    final label = (tab['label'] ?? '').toString();
-                    return PillFilterButton(
-                      label: label,
-                      active: _selectedPortfolioTab == key,
-                      onTap: () => setState(() => _selectedPortfolioTab = key),
-                    );
-                  }).toList(),
-                ),
+                if (featuredPortfolio.length > 1)
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: _listOfMaps(portfolioSection['tabs']).map((tab) {
+                      final key = (tab['key'] ?? 'all').toString();
+                      final label = (tab['label'] ?? '').toString();
+                      return PillFilterButton(
+                        label: label,
+                        active: _selectedPortfolioTab == key,
+                        onTap: () => setState(() => _selectedPortfolioTab = key),
+                      );
+                    }).toList(),
+                  ),
               ],
             ),
           ),
@@ -1015,10 +1016,15 @@ class _HomePageState extends State<HomePage> {
   Widget _buildPortfolioMiniGrid(List<PortfolioProject> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final cols = constraints.maxWidth >= 820
-            ? 4
-            : (constraints.maxWidth >= 480 ? 2 : 1);
-        final cardW = (constraints.maxWidth - (cols - 1) * 16) / cols;
+        final isSingle = items.length == 1;
+        final cols = isSingle
+            ? 1
+            : (constraints.maxWidth >= 820
+                ? 4
+                : (constraints.maxWidth >= 480 ? 2 : 1));
+        final cardW = isSingle
+            ? (constraints.maxWidth > 460 ? 460.0 : constraints.maxWidth)
+            : (constraints.maxWidth - (cols - 1) * 16) / cols;
 
         return Wrap(
           spacing: 16,
@@ -1036,27 +1042,27 @@ class _HomePageState extends State<HomePage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          height: 148,
+                          height: isSingle ? 210 : 148,
                           width: double.infinity,
                           child: AppNetworkImage(url: project.imageUrl),
                         ),
                         Padding(
-                          padding: const EdgeInsets.all(14),
+                          padding: const EdgeInsets.all(16),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 project.title,
                                 style: AppTypography.display(
-                                  size: 16,
+                                  size: isSingle ? 20 : 16,
                                   weight: FontWeight.w600,
                                 ),
                               ),
-                              const SizedBox(height: 3),
+                              const SizedBox(height: 4),
                               Text(
                                 project.subtitle,
                                 style: AppTypography.body(
-                                  size: 12,
+                                  size: isSingle ? 13 : 12,
                                   color: AppColors.textMuted,
                                 ),
                               ),

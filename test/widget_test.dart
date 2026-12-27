@@ -190,29 +190,8 @@ SiteBundle _sampleBundle() {
         sortOrder: 1,
       ),
     ],
-    portfolioProjects: const [
-      PortfolioProject(
-        id: 1,
-        title: 'FinEdge',
-        subtitle: 'Finance',
-        description: 'SaaS',
-        caseStudyDetails: 'Details',
-        category: 'webapp',
-        badgeLabel: 'WEB APP',
-        badgeGold: true,
-        imageUrl: '',
-        kpiPrimaryValue: '+65%',
-        kpiPrimaryLabel: 'Engagement',
-        kpiSecondaryValue: '40%',
-        kpiSecondaryLabel: 'Faster',
-        kpiGoldHighlight: true,
-        techStack: 'Flutter',
-        impactScore: 65,
-        isHomeFeatured: true,
-        homeCategory: 'uiux',
-        isExtra: false,
-        sortOrder: 1,
-      ),
+    portfolioProjects: [
+      PortfolioProject.sriTabemashou(),
     ],
     pricingPlans: const [
       PricingPlan(
@@ -400,6 +379,35 @@ void main() {
         reason: 'Route $route threw an exception on mobile',
       );
     }
+  });
+
+  testWidgets('Portfolio shows Sri Tabemashou and opens restaurant & website details on tap',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final controller = SiteController(service: _FakeSupabaseService());
+    await tester.pumpWidget(ThirumaniApp(controller: controller));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    controller.navigate('/portfolio');
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.text('Sri Tabemashou'), findsWidgets);
+    expect(find.text('Velvet & Co.'), findsNothing);
+    expect(find.text('FinEdge Dashboard'), findsNothing);
+
+    await tester.ensureVisible(find.text('View Project Details →'));
+    await tester.tap(find.text('View Project Details →'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('About the Restaurant'), findsOneWidget);
+    expect(find.text('About the Website'), findsOneWidget);
+    expect(find.text('Visit Live Website ↗'), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 
   test('SecurityGuard blocks XSS, unsafe URLs, and rapid form spam', () {
