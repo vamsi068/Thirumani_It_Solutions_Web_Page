@@ -1166,8 +1166,7 @@ INSERT INTO public.core_values (title, description, icon_key, sort_order) VALUES
 -- 13. TEAM MEMBERS
 INSERT INTO public.team_members (name, role, photo_url, linkedin_url, sort_order) VALUES
   ('Thirumani Sai Prasanth', 'Founder & CEO', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 1),
-  ('Vepanjeri Keerthi', 'Chief Technology Officer', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 2),
-  ('Thirumani Vamsi', 'Head of Delivery', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 3);
+  ('Thirumani Vamsi', 'Head of Delivery', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80', 'https://linkedin.com', 2);
 
 -- 14. FAQS
 INSERT INTO public.faqs (question, answer, sort_order) VALUES

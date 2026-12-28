@@ -717,11 +717,8 @@ class TeamMember {
   });
 
   factory TeamMember.fromJson(Map<String, dynamic> json) {
-    var name = (json['name'] ?? '').toString();
+    final name = (json['name'] ?? '').toString();
     var role = (json['role'] ?? '').toString();
-    if (name.toLowerCase().contains('keerthisree')) {
-      name = 'Vepanjeri Keerthi';
-    }
     if (name.toLowerCase().contains('sai prasanth')) {
       role = 'Founder & CEO';
     } else if (name.toLowerCase().contains('vamsi') &&

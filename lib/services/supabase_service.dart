@@ -209,7 +209,11 @@ class SupabaseService {
       milestones: results[11].map(MilestoneItem.fromJson).toList(),
       teamMembers: (results[12]
               .map(TeamMember.fromJson)
-              .where((m) => !m.name.toLowerCase().contains('anitha desai'))
+              .where((m) {
+                final lower = m.name.toLowerCase();
+                return !lower.contains('anitha desai') &&
+                    !lower.contains('keerthi');
+              })
               .toList()
             ..sort((a, b) => _teamMemberPriority(a)
                 .compareTo(_teamMemberPriority(b)))),
@@ -306,7 +310,6 @@ class SupabaseService {
 int _teamMemberPriority(TeamMember member) {
   final name = member.name.toLowerCase();
   if (name.contains('sai prasanth')) return 1;
-  if (name.contains('keerthi')) return 2;
-  if (name.contains('vamsi')) return 3;
+  if (name.contains('vamsi')) return 2;
   return 100 + member.sortOrder;
 }

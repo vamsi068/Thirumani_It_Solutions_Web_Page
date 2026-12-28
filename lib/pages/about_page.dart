@@ -287,14 +287,16 @@ class AboutPage extends StatelessWidget {
                 const SizedBox(height: 32),
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    final maxCols = bundle.teamMembers.length.clamp(1, 4);
                     final cols = constraints.maxWidth >= 960
-                        ? maxCols
+                        ? 4
                         : (constraints.maxWidth >= 560 ? 2 : 1);
-                    final w = (constraints.maxWidth - (cols - 1) * 22) / cols;
+                    final rawW = (constraints.maxWidth - (cols - 1) * 24) / cols;
+                    final w = constraints.maxWidth >= 560
+                        ? rawW.clamp(240.0, 300.0)
+                        : rawW.clamp(240.0, 360.0);
                     return Wrap(
-                      spacing: 22,
-                      runSpacing: 22,
+                      spacing: 24,
+                      runSpacing: 24,
                       children: bundle.teamMembers.map((member) {
                         return SizedBox(
                           width: w,
@@ -304,11 +306,12 @@ class AboutPage extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 SizedBox(
-                                  height: 230,
+                                  height: 240,
                                   width: double.infinity,
                                   child: AppNetworkImage(
                                     url: member.photoUrl,
-                                    alignment: Alignment.topCenter,
+                                    fit: BoxFit.cover,
+                                    alignment: const Alignment(0, -0.25),
                                   ),
                                 ),
                                 Padding(
