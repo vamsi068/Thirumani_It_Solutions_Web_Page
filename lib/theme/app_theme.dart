@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 /// Thirumani IT Solutions — Luxury Brand Identity & Design System
 /// Palette: Ivory White (#F8F6F0) | Deep Navy (#0F1B3D) | Royal Blue (#2563EB) | Gold (#C9A24B)
-/// Typography: Playfair Display (Headings) | Inter (UI / Body) | Great Vibes (Signatures)
+/// Typography: Plus Jakarta Sans (Headings) | DM Sans (UI / Body) | Great Vibes (Signatures)
 class AppColors {
   static const Color ivory = Color(0xFFF8F6F0);
   static const Color ivoryLight = Color(0xFFFCFBF8);
@@ -98,21 +98,22 @@ class AppColors {
 }
 
 class AppTypography {
-  static final String? _displayFamily = GoogleFonts.playfairDisplay().fontFamily;
-  static final String? _bodyFamily = GoogleFonts.inter().fontFamily;
+  static final String? _displayFamily =
+      GoogleFonts.plusJakartaSans().fontFamily;
+  static final String? _bodyFamily = GoogleFonts.dmSans().fontFamily;
   static final String? _scriptFamily = GoogleFonts.greatVibes().fontFamily;
 
   static TextStyle display({
     double size = 32,
-    FontWeight weight = FontWeight.w600,
+    FontWeight weight = FontWeight.w700,
     Color color = AppColors.navy,
     FontStyle fontStyle = FontStyle.normal,
-    double height = 1.18,
-    double letterSpacing = -0.2,
+    double height = 1.16,
+    double letterSpacing = -0.4,
   }) {
     return TextStyle(
       fontFamily: _displayFamily,
-      fontFamilyFallback: const ['Playfair Display', 'Georgia', 'serif'],
+      fontFamilyFallback: const ['Plus Jakarta Sans', 'sans-serif'],
       fontSize: size,
       fontWeight: weight,
       color: color,
@@ -132,7 +133,7 @@ class AppTypography {
   }) {
     return TextStyle(
       fontFamily: _bodyFamily,
-      fontFamilyFallback: const ['Inter', 'sans-serif'],
+      fontFamilyFallback: const ['DM Sans', 'sans-serif'],
       fontSize: size,
       fontWeight: weight,
       color: color,
@@ -167,7 +168,7 @@ class AppTheme {
         secondary: AppColors.gold,
         surface: AppColors.ivory,
       ),
-      fontFamily: GoogleFonts.inter().fontFamily,
+      fontFamily: GoogleFonts.dmSans().fontFamily,
       dividerColor: AppColors.ivoryBorder,
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
