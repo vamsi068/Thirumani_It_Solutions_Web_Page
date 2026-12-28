@@ -319,58 +319,23 @@ class AboutPage extends StatelessWidget {
                                     horizontal: 18,
                                     vertical: 16,
                                   ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              member.name,
-                                              style: AppTypography.display(
-                                                size: 17,
-                                                weight: FontWeight.w600,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 2),
-                                            Text(
-                                              member.role,
-                                              style: AppTypography.body(
-                                                size: 12.5,
-                                                color: AppColors.textMuted,
-                                              ),
-                                            ),
-                                          ],
+                                      Text(
+                                        member.name,
+                                        style: AppTypography.display(
+                                          size: 17,
+                                          weight: FontWeight.w600,
                                         ),
                                       ),
-                                      MouseRegion(
-                                        cursor: SystemMouseCursors.click,
-                                        child: GestureDetector(
-                                          onTap: () => launchExternalUri(
-                                            member.linkedinUrl,
-                                          ),
-                                          child: Container(
-                                            width: 30,
-                                            height: 30,
-                                            decoration: BoxDecoration(
-                                              color: AppColors.goldSoft,
-                                              borderRadius:
-                                                  BorderRadius.circular(6),
-                                            ),
-                                            alignment: Alignment.center,
-                                            child: Text(
-                                              'in',
-                                              style: AppTypography.body(
-                                                size: 12,
-                                                weight: FontWeight.w800,
-                                                color: AppColors.goldDark,
-                                                height: 1.0,
-                                              ),
-                                            ),
-                                          ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        member.role,
+                                        style: AppTypography.body(
+                                          size: 12.5,
+                                          color: AppColors.textMuted,
                                         ),
                                       ),
                                     ],
