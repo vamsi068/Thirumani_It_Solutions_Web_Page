@@ -309,8 +309,8 @@ INSERT INTO public.site_settings (
   'IT SOLUTIONS',
   'Technology • Trust • Transformation',
   'We build websites and mobile apps that help businesses grow with elegance and impact.',
-  '+91 88859 99948',
-  'tel:+918885999948',
+  '+91 96768 88991',
+  'tel:+919676888991',
   '',
   'connect@thirumaniitsolution.info',
   'connect@thirumaniitsolution.info',
@@ -405,7 +405,7 @@ INSERT INTO public.page_contents (
     ],
     "subtitle": "Get a free consultation and quote for your project.",
     "primary_cta": {"label": "Let’s Talk →", "action": "quote", "target": "Web Development"},
-    "secondary_cta": {"label": "or call +91 88859 99948", "action": "tel", "target": "tel:+918885999948"},
+    "secondary_cta": {"label": "or call +91 96768 88991", "action": "tel", "target": "tel:+919676888991"},
     "highlights": []
   }'::jsonb,
   '{
@@ -680,7 +680,7 @@ INSERT INTO public.page_contents (
     ],
     "subtitle": "Have a unique idea? Talk to our experts for a tailored quote — websites, apps & complete digital solutions.",
     "primary_cta": {"label": "Talk to Our Team →", "action": "quote", "target": "Custom Solution"},
-    "secondary_cta": {"label": "Call +91 88859 99948", "action": "tel", "target": "tel:+918885999948"},
+    "secondary_cta": {"label": "Call +91 96768 88991", "action": "tel", "target": "tel:+919676888991"},
     "highlights": []
   }'::jsonb,
   '{
@@ -784,7 +784,7 @@ INSERT INTO public.page_contents (
     ],
     "subtitle": "",
     "primary_cta": {"label": "Get Free Consultation →", "action": "quote", "target": "Free Consultation"},
-    "secondary_cta": {"label": "Call +91 88859 99948", "action": "tel", "target": "tel:+918885999948"},
+    "secondary_cta": {"label": "Call +91 96768 88991", "action": "tel", "target": "tel:+919676888991"},
     "highlights": []
   }'::jsonb,
   '{
@@ -849,7 +849,7 @@ INSERT INTO public.page_contents (
     "stationery": {
       "website": "www.thirumaniit.com",
       "email": "connect@thirumaniitsolution.info",
-      "phone": "+91 88859 99948",
+      "phone": "+91 96768 88991",
       "city": "Chennai, India"
     },
     "digital_mockup": {
@@ -1170,7 +1170,7 @@ INSERT INTO public.team_members (name, role, photo_url, linkedin_url, sort_order
 
 -- 14. FAQS
 INSERT INTO public.faqs (question, answer, sort_order) VALUES
-  ('How long does it take to get a response?', 'We typically respond to all inquiries within 24 business hours on working days. For urgent requirements, you can call us directly at +91 88859 99948.', 1),
+  ('How long does it take to get a response?', 'We typically respond to all inquiries within 24 business hours on working days. For urgent requirements, you can call us directly at +91 96768 88991.', 1),
   ('What services does Thirumani IT Solutions offer?', 'We offer custom Web Development, Mobile App Development (iOS/Android/Flutter), UI/UX Design, E-commerce platforms, Digital Marketing, and Custom Enterprise Software.', 2),
   ('Do you provide support after project delivery?', 'Yes! Every package includes 1 to 6 months of complimentary post-launch support, along with optional ongoing maintenance and SLA plans for continuous updates and security monitoring.', 3),
   ('Do you work with clients outside Vijayawada?', 'Absolutely. We serve clients across Vijayawada, Hyderabad, Chennai, Bengaluru, and pan-India via dedicated remote collaboration.', 4);

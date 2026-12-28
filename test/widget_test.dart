@@ -17,8 +17,8 @@ SiteBundle _sampleBundle() {
     'brand_sub': 'IT SOLUTIONS',
     'brand_tagline': 'Technology • Trust • Transformation',
     'footer_description': 'We build websites and mobile apps.',
-    'phone_display': '+91 8885999948',
-    'phone_href': 'tel:+918885999948',
+    'phone_display': '+91 96768 88991',
+    'phone_href': 'tel:+919676888991',
     'landline': '+91 866 258 9010',
     'email_primary': 'hello@thirumaniitsolutions.com',
     'email_info': 'info@thirumaniitsolutions.com',
@@ -412,7 +412,7 @@ void main() {
 
   test('SecurityGuard blocks XSS, unsafe URLs, and rapid form spam', () {
     expect(SecurityGuard.isSafeExternalUrl('https://thirumani.com'), isTrue);
-    expect(SecurityGuard.isSafeExternalUrl('tel:+918885999948'), isTrue);
+    expect(SecurityGuard.isSafeExternalUrl('tel:+919676888991'), isTrue);
     expect(SecurityGuard.isSafeExternalUrl('mailto:hello@test.com'), isTrue);
     expect(SecurityGuard.isSafeExternalUrl('javascript:alert(1)'), isFalse);
     expect(SecurityGuard.isSafeExternalUrl('data:text/html,<script>'), isFalse);

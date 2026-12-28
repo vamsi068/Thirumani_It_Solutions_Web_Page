@@ -61,9 +61,9 @@ class CtaAction {
   });
 
   factory CtaAction.fromJson(Map<String, dynamic> json) => CtaAction(
-        label: (json['label'] ?? '').toString(),
+        label: _normalizePhoneText((json['label'] ?? '').toString()),
         action: (json['action'] ?? 'route').toString(),
-        target: (json['target'] ?? '/').toString(),
+        target: _normalizePhoneText((json['target'] ?? '/').toString()),
       );
 }
 
@@ -176,8 +176,8 @@ class SiteSettings {
         brandSub: (json['brand_sub'] ?? '').toString(),
         brandTagline: (json['brand_tagline'] ?? '').toString(),
         footerDescription: (json['footer_description'] ?? '').toString(),
-        phoneDisplay: '+91 88859 99948',
-        phoneHref: 'tel:+918885999948',
+        phoneDisplay: '+91 96768 88991',
+        phoneHref: 'tel:+919676888991',
         landline: '',
         emailPrimary: 'connect@thirumaniitsolution.info',
         emailInfo: 'connect@thirumaniitsolution.info',
@@ -263,7 +263,9 @@ class PageContent {
             ? CtaBannerData.fromJson(json['cta_banner'] as Map<String, dynamic>)
             : null,
         extraData: json['extra_data'] is Map<String, dynamic>
-            ? Map<String, dynamic>.from(json['extra_data'] as Map)
+            ? _normalizePhoneMap(
+                Map<String, dynamic>.from(json['extra_data'] as Map),
+              )
             : <String, dynamic>{},
       );
 }
@@ -756,7 +758,7 @@ class FaqItem {
   });
 
   factory FaqItem.fromJson(Map<String, dynamic> json) {
-    var answer = (json['answer'] ?? '').toString();
+    var answer = _normalizePhoneText((json['answer'] ?? '').toString());
     if (answer.contains('UAE') || answer.contains('USA')) {
       answer =
           'Absolutely. We serve clients across Vijayawada, Hyderabad, Chennai, Bengaluru, and pan-India via dedicated remote collaboration.';
@@ -864,6 +866,38 @@ int _toInt(dynamic value, {int fallback = 0}) {
 
 String _stripPriceTag(String value) =>
     value.replaceAll(RegExp(r'\s*\([^)]*₹[^)]*\)'), '').trim();
+
+String _normalizePhoneText(String value) => value
+    .replaceAll(RegExp(r'tel:\+?91[\s\-]?88859[\s\-]?99948'), 'tel:+919676888991')
+    .replaceAll(RegExp(r'\+91[\s\-]?88859[\s\-]?99948'), '+91 96768 88991')
+    .replaceAll(RegExp(r'\b88859[\s\-]?99948\b'), '96768 88991');
+
+Map<String, dynamic> _normalizePhoneMap(Map<String, dynamic> map) {
+  return map.map((key, value) {
+    if (value is String) {
+      return MapEntry(key, _normalizePhoneText(value));
+    }
+    if (value is Map) {
+      return MapEntry(
+        key,
+        _normalizePhoneMap(Map<String, dynamic>.from(value)),
+      );
+    }
+    if (value is List) {
+      return MapEntry(
+        key,
+        value.map((item) {
+          if (item is String) return _normalizePhoneText(item);
+          if (item is Map) {
+            return _normalizePhoneMap(Map<String, dynamic>.from(item));
+          }
+          return item;
+        }).toList(),
+      );
+    }
+    return MapEntry(key, value);
+  });
+}
 
 double _toDouble(dynamic value, {double fallback = 0}) {
   if (value is num) return value.toDouble();
