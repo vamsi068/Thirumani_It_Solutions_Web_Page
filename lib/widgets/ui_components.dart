@@ -1075,6 +1075,7 @@ class AppNetworkImage extends StatelessWidget {
         height: height,
         fit: fit,
         alignment: alignment,
+        filterQuality: FilterQuality.high,
         errorBuilder: (context, error, stack) => Container(
           width: width,
           height: height,
@@ -1101,6 +1102,7 @@ class AppNetworkImage extends StatelessWidget {
       height: height,
       fit: fit,
       alignment: alignment,
+      filterQuality: FilterQuality.high,
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;
         return Container(

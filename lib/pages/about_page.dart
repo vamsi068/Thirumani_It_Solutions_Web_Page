@@ -305,13 +305,12 @@ class AboutPage extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                SizedBox(
-                                  height: 240,
-                                  width: double.infinity,
+                                AspectRatio(
+                                  aspectRatio: 4 / 4.5,
                                   child: AppNetworkImage(
                                     url: member.photoUrl,
                                     fit: BoxFit.cover,
-                                    alignment: const Alignment(0, -0.25),
+                                    alignment: Alignment.topCenter,
                                   ),
                                 ),
                                 Padding(

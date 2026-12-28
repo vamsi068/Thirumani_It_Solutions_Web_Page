@@ -725,11 +725,17 @@ class TeamMember {
         role.toLowerCase().contains('founder')) {
       role = 'Head of Delivery';
     }
+    var photoUrl = (json['photo_url'] ?? '').toString();
+    if (photoUrl.contains('images.unsplash.com')) {
+      photoUrl = photoUrl
+          .replaceAll('w=500', 'w=800')
+          .replaceAll('q=80', 'q=85');
+    }
     return TeamMember(
       id: _toInt(json['id']),
       name: name,
       role: role,
-      photoUrl: (json['photo_url'] ?? '').toString(),
+      photoUrl: photoUrl,
       linkedinUrl: (json['linkedin_url'] ?? '#').toString(),
       sortOrder: _toInt(json['sort_order']),
     );
