@@ -395,7 +395,9 @@ class PortfolioProject {
   final int sortOrder;
 
   static const String sriTabemashouLiveUrl =
-      'https://vamsi068.github.io/Sri_Tabemashou_Web_Page/';
+      'https://sritabemashou.thirumaniitsolution.info/';
+  static const String sriTabemashouPosLiveUrl =
+      'https://sri-tabemashou-pos.thirumaniitsolution.info/';
 
   const PortfolioProject({
     required this.id,
@@ -426,24 +428,24 @@ class PortfolioProject {
   static PortfolioProject sriTabemashou({int id = 1}) => PortfolioProject(
         id: id,
         title: 'Sri Tabemashou',
-        subtitle: 'Japanese • Thai • Indo-Chinese Fine Dining Website',
+        subtitle: 'Indo-Chinese & Multi-Cuisines Restaurant Website',
         description:
-            'A bespoke luxury dining website crafted for Sri Tabemashou in Vijayawada — featuring curated pan-Asian menus, private salon bookings, gallery showcase, and seamless table reservations.',
+            'A bespoke restaurant website crafted for Sri Tabemashou in Gurunanak Colony, Vijayawada — featuring Indo-Chinese woks, smash burgers, artisan pizzas, shawarma, waffles, mocktails, and direct online ordering.',
         restaurantDetails:
-            'Sri Tabemashou is a fine dining restaurant in Vijayawada celebrating authentic Japanese, Thai, and Indo-Chinese cuisine. Known for its serene emerald-and-gold ambience, curated multi-course dining, signature sushi and ramen platters, and private dining salons (including The Orchid Room) for intimate family gatherings, celebrations, and corporate evenings for 8–40 guests.',
+            'Sri Tabemashou — "Where All Cuisines Become One" — is a multi-cuisine restaurant in Gurunanak Colony, Vijayawada serving Indo-Chinese woks, smash burgers, artisan pizzas, shawarma, fried chicken, waffles, mocktails, falooda, milkshakes, and thickshakes.',
         websiteHighlights:
-            'Built end-to-end by Thirumani IT Solutions with Flutter Web and Supabase: responsive multi-section layout (Home, About, Menus, Gallery, Private Dining & Contact), curated private event packages (The Intimate, The Celebration & The Corporate), interactive table & private dining booking enquiry forms, and strict client-side security headers.',
+            'Built end-to-end by Thirumani IT Solutions with Flutter Web and Supabase: interactive multi-cuisine digital menu, seamless online ordering synced directly with the Sri Tabemashou POS terminal, mobile-first UX, fast load speeds, and custom subdomain hosting.',
         caseStudyDetails:
-            'Designed and engineered by Thirumani IT Solutions to bring Sri Tabemashou’s fine dining hospitality online with fast load speeds, luxury typography, mobile-first responsiveness, and seamless reservation enquiries.',
+            'Designed and engineered by Thirumani IT Solutions to bring Sri Tabemashou’s multi-cuisine dining experience online with fast load speeds, luxury typography, mobile-first responsiveness, and live order integration.',
         liveUrl: sriTabemashouLiveUrl,
         category: 'website',
         badgeLabel: 'RESTAURANT WEBSITE',
         badgeGold: true,
         imageUrl: 'assets/images/sri_tabemashou.jpg',
-        kpiPrimaryValue: '3 Cuisines',
-        kpiPrimaryLabel: 'Japanese • Thai • Indo-Chinese',
-        kpiSecondaryValue: '6 Pages',
-        kpiSecondaryLabel: 'Menus, Gallery & Private Dining',
+        kpiPrimaryValue: 'Multi-Cuisine',
+        kpiPrimaryLabel: 'Indo-Chinese, Burgers, Pizzas & More',
+        kpiSecondaryValue: 'Live Sync',
+        kpiSecondaryLabel: 'Direct Online Ordering & POS',
         kpiGoldHighlight: true,
         techStack: 'Flutter Web • Supabase • UI/UX',
         impactScore: 140,
@@ -453,7 +455,43 @@ class PortfolioProject {
         sortOrder: 1,
       );
 
+  static PortfolioProject sriTabemashouPos({int id = 2}) => PortfolioProject(
+        id: id,
+        title: 'Sri Tabemashou POS',
+        subtitle: 'Restaurant Billing, Live Orders, KDS & Table Management',
+        description:
+            'A unified cloud restaurant POS terminal engineered for Sri Tabemashou in Vijayawada — powering fast dine-in & takeaway billing, live web order sync, Kitchen Display System (KDS), table floor plans, inventory & sales analytics.',
+        restaurantDetails:
+            'Built specifically for daily high-volume dine-in and takeaway operations at Sri Tabemashou in Gurunanak Colony, Vijayawada, routing incoming orders from the Sri Tabemashou website straight into the billing counter and kitchen display in real time.',
+        websiteHighlights:
+            'Engineered end-to-end by Thirumani IT Solutions with Flutter Web and Supabase Realtime: instant dine-in & takeaway billing, interactive table floor plans, Kitchen Display System (KDS), live web order sync, menu & inventory manager, customer loyalty, staff access control, and sales analytics.',
+        caseStudyDetails:
+            'Designed and engineered by Thirumani IT Solutions to unify restaurant billing, kitchen dispatch, table floor plans, inventory control, and live online orders into one fast cloud POS terminal.',
+        liveUrl: sriTabemashouPosLiveUrl,
+        category: 'webapp',
+        badgeLabel: 'RESTAURANT POS',
+        badgeGold: false,
+        imageUrl: 'assets/images/sri_tabemashou_pos.jpg',
+        kpiPrimaryValue: 'Real-Time',
+        kpiPrimaryLabel: 'Billing, Live Orders & KDS',
+        kpiSecondaryValue: 'All-in-One',
+        kpiSecondaryLabel: 'Tables, Inventory & Analytics',
+        kpiGoldHighlight: true,
+        techStack: 'Flutter Web • Supabase Realtime • POS',
+        impactScore: 150,
+        isHomeFeatured: true,
+        homeCategory: 'webapp',
+        isExtra: false,
+        sortOrder: 2,
+      );
+
+  static bool isSriTabemashouPosRow(Map<String, dynamic> json) {
+    final title = (json['title'] ?? '').toString().toLowerCase();
+    return title.contains('tabemashou') && title.contains('pos');
+  }
+
   static bool isSriTabemashouRow(Map<String, dynamic> json) {
+    if (isSriTabemashouPosRow(json)) return false;
     final title = (json['title'] ?? '').toString().toLowerCase();
     return title.contains('lumière') ||
         title.contains('lumiere') ||
@@ -461,6 +499,11 @@ class PortfolioProject {
   }
 
   factory PortfolioProject.fromJson(Map<String, dynamic> json) {
+    if (isSriTabemashouPosRow(json)) {
+      return PortfolioProject.sriTabemashouPos(
+        id: _toInt(json['id'], fallback: 2),
+      );
+    }
     if (isSriTabemashouRow(json)) {
       return PortfolioProject.sriTabemashou(id: _toInt(json['id'], fallback: 1));
     }

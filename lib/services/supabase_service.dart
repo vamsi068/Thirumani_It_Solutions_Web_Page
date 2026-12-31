@@ -193,13 +193,22 @@ class SupabaseService {
           .toList(),
       processSteps: results[4].map(ProcessStep.fromJson).toList(),
       portfolioProjects: (() {
-        final matched = results[5]
+        final webMatched = results[5]
             .where(PortfolioProject.isSriTabemashouRow)
             .map(PortfolioProject.fromJson)
             .toList();
-        return matched.isNotEmpty
-            ? [matched.first]
-            : [PortfolioProject.sriTabemashou()];
+        final posMatched = results[5]
+            .where(PortfolioProject.isSriTabemashouPosRow)
+            .map(PortfolioProject.fromJson)
+            .toList();
+        return <PortfolioProject>[
+          webMatched.isNotEmpty
+              ? webMatched.first
+              : PortfolioProject.sriTabemashou(),
+          posMatched.isNotEmpty
+              ? posMatched.first
+              : PortfolioProject.sriTabemashouPos(),
+        ];
       })(),
       pricingPlans: results[6].map(PricingPlan.fromJson).toList(),
       blogPosts: results[7].map(BlogPost.fromJson).toList(),

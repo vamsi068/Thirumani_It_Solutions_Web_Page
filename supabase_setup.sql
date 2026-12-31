@@ -986,13 +986,23 @@ INSERT INTO public.portfolio_projects (
 ) VALUES
 (
   'Sri Tabemashou',
-  'Japanese • Thai • Indo-Chinese Fine Dining Website',
-  'A bespoke luxury dining website crafted for Sri Tabemashou in Vijayawada — featuring curated pan-Asian menus, private salon bookings, gallery showcase, and seamless table reservations.',
-  'Designed and engineered by Thirumani IT Solutions to bring Sri Tabemashou’s fine dining hospitality online with fast load speeds, luxury typography, mobile-first responsiveness, and seamless reservation enquiries.',
+  'Indo-Chinese & Multi-Cuisines Restaurant Website',
+  'A bespoke restaurant website crafted for Sri Tabemashou in Gurunanak Colony, Vijayawada — featuring Indo-Chinese woks, smash burgers, artisan pizzas, shawarma, waffles, mocktails, and direct online ordering.',
+  'Designed and engineered by Thirumani IT Solutions to bring Sri Tabemashou’s multi-cuisine dining experience online with fast load speeds, luxury typography, mobile-first responsiveness, and live order integration.',
   'website', 'RESTAURANT WEBSITE', true,
   'assets/images/sri_tabemashou.jpg',
-  '3 Cuisines', 'Japanese • Thai • Indo-Chinese', '6 Pages', 'Menus, Gallery & Private Dining', true,
+  'Multi-Cuisine', 'Indo-Chinese, Burgers, Pizzas & More', 'Live Sync', 'Direct Online Ordering & POS', true,
   'Flutter Web • Supabase • UI/UX', 140, true, 'websites', false, 1
+),
+(
+  'Sri Tabemashou POS',
+  'Restaurant Billing, Live Orders, KDS & Table Management',
+  'A unified cloud restaurant POS terminal engineered for Sri Tabemashou in Vijayawada — powering fast dine-in & takeaway billing, live web order sync, Kitchen Display System (KDS), table floor plans, inventory & sales analytics.',
+  'Designed and engineered by Thirumani IT Solutions to unify restaurant billing, kitchen dispatch, table floor plans, inventory control, and live online orders into one fast cloud POS terminal.',
+  'webapp', 'RESTAURANT POS', false,
+  'assets/images/sri_tabemashou_pos.jpg',
+  'Real-Time', 'Billing, Live Orders & KDS', 'All-in-One', 'Tables, Inventory & Analytics', true,
+  'Flutter Web • Supabase Realtime • POS', 150, true, 'webapp', false, 2
 );
 
 -- 7. PRICING PLANS (Website + Mobile App)

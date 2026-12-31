@@ -287,7 +287,10 @@ class _HomePageState extends State<HomePage> {
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: _listOfMaps(portfolioSection['tabs']).map((tab) {
+                    children: _homePortfolioTabs(
+                      _listOfMaps(portfolioSection['tabs']),
+                      featuredPortfolio,
+                    ).map((tab) {
                       final key = (tab['key'] ?? 'all').toString();
                       final label = (tab['label'] ?? '').toString();
                       return PillFilterButton(
@@ -1013,15 +1016,42 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  List<Map<String, dynamic>> _homePortfolioTabs(
+    List<Map<String, dynamic>> rawTabs,
+    List<PortfolioProject> items,
+  ) {
+    final activeCategories = items.map((p) => p.homeCategory).toSet();
+    final tabs = <Map<String, dynamic>>[
+      {'key': 'all', 'label': 'All'},
+    ];
+    final seen = <String>{'all'};
+    for (final tab in rawTabs) {
+      final key = (tab['key'] ?? '').toString();
+      if (key.isEmpty || seen.contains(key)) continue;
+      if (activeCategories.contains(key)) {
+        tabs.add(tab);
+        seen.add(key);
+      }
+    }
+    if (activeCategories.contains('webapp') && !seen.contains('webapp')) {
+      tabs.add({'key': 'webapp', 'label': 'Web Apps & POS'});
+      seen.add('webapp');
+    }
+    return tabs;
+  }
+
   Widget _buildPortfolioMiniGrid(List<PortfolioProject> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isSingle = items.length == 1;
+        final isPair = items.length == 2;
         final cols = isSingle
             ? 1
-            : (constraints.maxWidth >= 820
-                ? 4
-                : (constraints.maxWidth >= 480 ? 2 : 1));
+            : (isPair
+                ? (constraints.maxWidth >= 560 ? 2 : 1)
+                : (constraints.maxWidth >= 820
+                    ? 4
+                    : (constraints.maxWidth >= 480 ? 2 : 1)));
         final cardW = isSingle
             ? (constraints.maxWidth > 460 ? 460.0 : constraints.maxWidth)
             : (constraints.maxWidth - (cols - 1) * 16) / cols;
@@ -1042,9 +1072,46 @@ class _HomePageState extends State<HomePage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          height: isSingle ? 210 : 148,
+                          height: isSingle ? 210 : (isPair ? 185 : 148),
                           width: double.infinity,
-                          child: AppNetworkImage(url: project.imageUrl),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              AppNetworkImage(
+                                url: project.imageUrl,
+                                alignment: Alignment.topCenter,
+                              ),
+                              Positioned(
+                                top: 12,
+                                left: 12,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color:
+                                        project.badgeGold ? null : AppColors.navy,
+                                    gradient: project.badgeGold
+                                        ? AppColors.gradGold
+                                        : null,
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Text(
+                                    project.badgeLabel,
+                                    style: AppTypography.body(
+                                      size: 10,
+                                      weight: FontWeight.w700,
+                                      color: project.badgeGold
+                                          ? AppColors.navyDeep
+                                          : AppColors.white,
+                                      letterSpacing: 0.9,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                         Padding(
                           padding: const EdgeInsets.all(16),
@@ -1054,7 +1121,7 @@ class _HomePageState extends State<HomePage> {
                               Text(
                                 project.title,
                                 style: AppTypography.display(
-                                  size: isSingle ? 20 : 16,
+                                  size: isSingle ? 20 : 17,
                                   weight: FontWeight.w600,
                                 ),
                               ),
@@ -1062,10 +1129,21 @@ class _HomePageState extends State<HomePage> {
                               Text(
                                 project.subtitle,
                                 style: AppTypography.body(
-                                  size: isSingle ? 13 : 12,
+                                  size: isSingle ? 13 : 12.5,
                                   color: AppColors.textMuted,
                                 ),
                               ),
+                              if (project.liveUrl.isNotEmpty) ...[
+                                const SizedBox(height: 10),
+                                GoldLinkButton(
+                                  label: project.category == 'webapp'
+                                      ? 'Open Live POS ↗'
+                                      : 'Visit Live Website ↗',
+                                  fontSize: 12.5,
+                                  onTap: () =>
+                                      launchExternalUri(project.liveUrl),
+                                ),
+                              ],
                             ],
                           ),
                         ),

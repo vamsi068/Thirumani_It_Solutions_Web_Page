@@ -192,6 +192,7 @@ SiteBundle _sampleBundle() {
     ],
     portfolioProjects: [
       PortfolioProject.sriTabemashou(),
+      PortfolioProject.sriTabemashouPos(),
     ],
     pricingPlans: const [
       PricingPlan(
@@ -396,11 +397,14 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('Sri Tabemashou'), findsWidgets);
+    expect(find.text('Sri Tabemashou POS'), findsWidgets);
+    expect(find.text('Open Live POS ↗'), findsWidgets);
+    expect(find.text('Visit Live Website ↗'), findsWidgets);
     expect(find.text('Velvet & Co.'), findsNothing);
     expect(find.text('FinEdge Dashboard'), findsNothing);
 
-    await tester.ensureVisible(find.text('View Project Details →'));
-    await tester.tap(find.text('View Project Details →'));
+    await tester.ensureVisible(find.text('View Project Details →').first);
+    await tester.tap(find.text('View Project Details →').first);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
@@ -408,6 +412,27 @@ void main() {
     expect(find.text('About the Website'), findsOneWidget);
     expect(find.text('Visit Live Website ↗'), findsWidgets);
     expect(tester.takeException(), isNull);
+  });
+
+  test('SiteController normalizes clean and .html routes with SEO titles', () {
+    expect(SiteController.normalizeRoute('/about'), '/about');
+    expect(SiteController.normalizeRoute('/about.html'), '/about');
+    expect(SiteController.normalizeRoute('/contact/'), '/contact');
+    expect(SiteController.normalizeRoute('/unknown'), '/');
+    expect(
+      SiteController.routeSeoMeta['/about']?.title,
+      'About - Thirumani IT Solutions',
+    );
+    expect(
+      SiteController.routeSeoMeta['/contact']?.title,
+      'Contact - Thirumani IT Solutions',
+    );
+    final controller = SiteController(
+      service: _FakeSupabaseService(),
+      initialRoute: '/about.html',
+    );
+    expect(controller.currentRoute, '/about');
+    controller.dispose();
   });
 
   test('SecurityGuard blocks XSS, unsafe URLs, and rapid form spam', () {

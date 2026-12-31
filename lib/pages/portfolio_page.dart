@@ -35,7 +35,11 @@ class _PortfolioPageState extends State<PortfolioPage> {
     if (page == null) return const SizedBox.shrink();
 
     final extra = page.extraData;
-    final filters = _listOfMaps(extra['filters']);
+    final rawFilters = _listOfMaps(extra['filters']);
+    final filters = _activePortfolioFilters(
+      rawFilters,
+      widget.bundle.portfolioProjects,
+    );
     final homeExtra = widget.bundle.page('home')?.extraData ?? const {};
     final brandsLabel =
         (homeExtra['brands_label'] ?? 'TRUSTED BY INNOVATIVE BRANDS')
@@ -264,9 +268,11 @@ class _PortfolioPageState extends State<PortfolioPage> {
                         constraints.maxWidth >= 820,
                       );
                     }
-                    final cols = constraints.maxWidth >= 980
-                        ? 3
-                        : (constraints.maxWidth >= 620 ? 2 : 1);
+                    final cols = filtered.length == 2
+                        ? (constraints.maxWidth >= 700 ? 2 : 1)
+                        : (constraints.maxWidth >= 980
+                            ? 3
+                            : (constraints.maxWidth >= 620 ? 2 : 1));
                     final cardW =
                         (constraints.maxWidth - (cols - 1) * 26) / cols;
 
@@ -378,7 +384,10 @@ class _PortfolioPageState extends State<PortfolioPage> {
     final imageSection = Stack(
       fit: StackFit.expand,
       children: [
-        AppNetworkImage(url: project.imageUrl),
+        AppNetworkImage(
+          url: project.imageUrl,
+          alignment: Alignment.topCenter,
+        ),
         Positioned(
           top: 16,
           left: 16,
@@ -521,7 +530,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
               ),
               if (project.liveUrl.isNotEmpty)
                 LuxuryButton(
-                  label: 'Visit Live Website ↗',
+                  label: project.category == 'webapp'
+                      ? 'Open Live POS ↗'
+                      : 'Visit Live Website ↗',
                   variant: LuxuryButtonVariant.gold,
                   compact: true,
                   onPressed: () => launchExternalUri(project.liveUrl),
@@ -581,12 +592,15 @@ class _PortfolioPageState extends State<PortfolioPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: 205,
+                height: 235,
                 width: double.infinity,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    AppNetworkImage(url: project.imageUrl),
+                    AppNetworkImage(
+                      url: project.imageUrl,
+                      alignment: Alignment.topCenter,
+                    ),
                     Positioned(
                       top: 14,
                       left: 14,
@@ -725,11 +739,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
                           top: BorderSide(color: AppColors.ivoryBorder),
                         ),
                       ),
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        alignment: WrapAlignment.spaceBetween,
-                        crossAxisAlignment: WrapCrossAlignment.center,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             project.techStack,
@@ -738,10 +749,30 @@ class _PortfolioPageState extends State<PortfolioPage> {
                               color: AppColors.textMuted,
                             ),
                           ),
-                          GoldLinkButton(
-                            label: 'View Details →',
-                            fontSize: 13,
-                            onTap: () => _openCaseStudyModal(context, project),
+                          const SizedBox(height: 12),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              LuxuryButton(
+                                label: 'View Project Details →',
+                                variant: LuxuryButtonVariant.primary,
+                                compact: true,
+                                onPressed: () =>
+                                    _openCaseStudyModal(context, project),
+                              ),
+                              if (project.liveUrl.isNotEmpty)
+                                LuxuryButton(
+                                  label: project.category == 'webapp'
+                                      ? 'Open Live POS ↗'
+                                      : 'Visit Live Website ↗',
+                                  variant: LuxuryButtonVariant.gold,
+                                  compact: true,
+                                  onPressed: () =>
+                                      launchExternalUri(project.liveUrl),
+                                ),
+                            ],
                           ),
                         ],
                       ),
@@ -777,9 +808,12 @@ class _PortfolioPageState extends State<PortfolioPage> {
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: SizedBox(
-                height: 210,
+                height: 230,
                 width: double.infinity,
-                child: AppNetworkImage(url: project.imageUrl),
+                child: AppNetworkImage(
+                  url: project.imageUrl,
+                  alignment: Alignment.topCenter,
+                ),
               ),
             ),
           ],
@@ -798,7 +832,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
           if (project.websiteHighlights.isNotEmpty) ...[
             const SizedBox(height: 16),
             Text(
-              'About the Website',
+              project.category == 'webapp'
+                  ? 'About the POS Platform'
+                  : 'About the Website',
               style: AppTypography.display(size: 18, weight: FontWeight.w600),
             ),
             const SizedBox(height: 6),
@@ -881,7 +917,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
             children: [
               if (project.liveUrl.isNotEmpty)
                 LuxuryButton(
-                  label: 'Visit Live Website ↗',
+                  label: project.category == 'webapp'
+                      ? 'Open Live POS ↗'
+                      : 'Visit Live Website ↗',
                   variant: LuxuryButtonVariant.gold,
                   onPressed: () => launchExternalUri(project.liveUrl),
                 ),
@@ -898,6 +936,34 @@ class _PortfolioPageState extends State<PortfolioPage> {
         ],
       ),
     );
+  }
+
+  List<Map<String, dynamic>> _activePortfolioFilters(
+    List<Map<String, dynamic>> rawFilters,
+    List<PortfolioProject> projects,
+  ) {
+    final activeCategories = projects.map((p) => p.category).toSet();
+    final result = <Map<String, dynamic>>[
+      {'key': 'all', 'label': 'All'},
+    ];
+    final seen = <String>{'all'};
+    if (activeCategories.contains('website')) {
+      result.add({'key': 'website', 'label': 'Websites'});
+      seen.add('website');
+    }
+    for (final f in rawFilters) {
+      final key = (f['key'] ?? '').toString();
+      if (key.isEmpty || seen.contains(key)) continue;
+      if (activeCategories.contains(key)) {
+        result.add(f);
+        seen.add(key);
+      }
+    }
+    if (activeCategories.contains('webapp') && !seen.contains('webapp')) {
+      result.add({'key': 'webapp', 'label': 'Web Apps & POS'});
+      seen.add('webapp');
+    }
+    return result;
   }
 }
 
